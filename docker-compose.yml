@@ -1,0 +1,27 @@
+services:
+  dctg-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dctg-backend
+    ports:
+      - "8000:8000"
+    environment:
+      DCTG_ENV: production
+      DCTG_DB_PATH: /app/backend/data/dctg.db
+      DCTG_MODEL_CACHE_PATH: /app/backend/data/model_cache.joblib
+      DCTG_CORS_ORIGINS: "*"
+    volumes:
+      - dctg_state:/app/backend/data
+      - ./artifacts:/app/artifacts:ro
+      - ./workbench:/app/workbench:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  dctg_state:

@@ -23,3 +23,10 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# Backend runtime state (auto-regenerated cleanly on startup)
+backend/dctg.db
+backend/dctg.db-wal
+backend/dctg.db-shm
+backend/model_cache.joblib
+
