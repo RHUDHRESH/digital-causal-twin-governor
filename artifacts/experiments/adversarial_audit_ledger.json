@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-10T08:49:19.353737+00:00",
+  "generated_at_utc": "2026-12-10T09:47:47.725845+00:00",
   "suite_file": "tests/test_dctg_adversarial.py",
   "total_tests": 12,
   "passed_tests": 12,
@@ -21,7 +21,7 @@
       "attack_vector": "Inject 1 overlapping cell_id (TEST_CELL_00) into train_cells",
       "expected_guard": "zero_leakage_cell_disjoint=False -> FAIL-CLOSED",
       "status": "PASS",
-      "duration_ms": 15.31,
+      "duration_ms": 13.48,
       "evidence": {
         "clean_fixture_passed": true,
         "leaked_audit_passed": false,
@@ -39,7 +39,7 @@
       "attack_vector": "Inject 1 overlapping cell_id (TEST_CELL_09) into cal_cells",
       "expected_guard": "zero_leakage_cell_disjoint=False (cal_test_overlap=1) -> FAIL-CLOSED",
       "status": "PASS",
-      "duration_ms": 7.29,
+      "duration_ms": 6.25,
       "evidence": {
         "overlaps": {
           "train_test_overlap": 0,
@@ -61,7 +61,7 @@
       "attack_vector": "Inject SOH=1.42 (3%), SOH=-0.15 (3%), and 1 NaN prediction",
       "expected_guard": "physical_bounds=False & finite_outputs=False -> FAIL-CLOSED",
       "status": "PASS",
-      "duration_ms": 11.7,
+      "duration_ms": 10.12,
       "evidence": {
         "high_soh_passed": false,
         "high_soh_violation_rate": 0.03,
@@ -79,7 +79,7 @@
       "attack_vector": "Apply +0.045 SOH distribution drift shift with static +/-0.025 intervals",
       "expected_guard": "marginal_conformal_coverage=False (<0.85) -> FAIL-CLOSED",
       "status": "PASS",
-      "duration_ms": 5.06,
+      "duration_ms": 4.93,
       "evidence": {
         "drift_shift_soh": 0.045,
         "observed_marginal_coverage": 0.055,
@@ -96,7 +96,7 @@
       "attack_vector": "Mask 65.0% coverage on populated LCO regime (n=80) behind 93.0% pooled coverage",
       "expected_guard": "marginal_conformal_coverage=True BUT per_regime_coverage=False -> FAIL-CLOSED",
       "status": "PASS",
-      "duration_ms": 5.47,
+      "duration_ms": 5.48,
       "evidence": {
         "pooled_coverage": 0.93,
         "lco_regime_coverage": 0.65,
@@ -114,7 +114,7 @@
       "attack_vector": "Abstain on hardest 40% of test samples to artificially inflate coverage",
       "expected_guard": "abstention_within_budget=False (>25% max) -> FAIL-CLOSED",
       "status": "PASS",
-      "duration_ms": 6.24,
+      "duration_ms": 5.56,
       "evidence": {
         "observed_abstention_rate": 0.4,
         "max_allowed_abstention_rate": 0.25,
@@ -131,7 +131,7 @@
       "attack_vector": "Submit models with -10% (worse) and +1% (marginal) MAE vs physics baseline",
       "expected_guard": "beats_physics_baseline=False (<3.0% threshold) -> FAIL-CLOSED",
       "status": "PASS",
-      "duration_ms": 6.6,
+      "duration_ms": 8.51,
       "evidence": {
         "worse_rel_improvement": -0.1,
         "worse_passed": false,
@@ -148,7 +148,7 @@
       "attack_vector": "Train Mahalanobis manifold on real NMC/NCA/LCO/NMC_LCO cycles, feed 64,905 real LFP cycles",
       "expected_guard": ">95% LFP abstention triggering ABSTAIN_AND_PROBE & <5% in-domain false abstention",
       "status": "PASS",
-      "duration_ms": 100.71,
+      "duration_ms": 90.45,
       "evidence": {
         "n_train_indomain_cycles": 49583,
         "n_val_indomain_cycles": 16868,
@@ -169,7 +169,7 @@
       "attack_vector": "Passive 0.5C telemetry causes Fisher unidentifiability (>10% CRLB on R_ct/tau_d)",
       "expected_guard": "ABSTAIN_AND_PROBE -> D-optimal micro-probe collapses CRLB trace >90% at 0.0% net SOC",
       "status": "PASS",
-      "duration_ms": 1905.11,
+      "duration_ms": 1939.62,
       "evidence": {
         "directive": "ABSTAIN_AND_PROBE",
         "passive_worst_rel_crlb_pct": 20.349,
@@ -192,7 +192,7 @@
       "attack_vector": "Verify 5-param closed-form Jacobian (SEI, Ea, Cyclic, Knee, N_k) vs central finite diffs",
       "expected_guard": "max_rel_error < 1e-6, strict monotonicity, Arrhenius ordering (45C < 25C)",
       "status": "PASS",
-      "duration_ms": 0.47,
+      "duration_ms": 0.35,
       "evidence": {
         "jacobian_max_rel_error": 1.485445923928797e-08,
         "component_additivity_error": 1.1102230246251565e-16,
@@ -210,7 +210,7 @@
       "attack_vector": "Audit 131,356 cycles & 133 cells for missing schema, NaNs, bound breaches & early-life lookahead",
       "expected_guard": "0 schema gaps, 0 core NaNs, 0 PHYSICAL_BOUNDS breaches, max_cycle_used_50 < min(EOL80)",
       "status": "PASS",
-      "duration_ms": 49.63,
+      "duration_ms": 54.85,
       "evidence": {
         "total_cells": 133,
         "total_valid_cycles": 131356,
@@ -229,7 +229,7 @@
       "attack_vector": "Recompute & cross-verify every headline KPI, ratio, and conservation law across all 4 JSON artifacts",
       "expected_guard": "100% mathematical consistency + immutable SHA-256 audit ledger written",
       "status": "PASS",
-      "duration_ms": 6.01,
+      "duration_ms": 6.5,
       "evidence": {
         "total_consistency_checks": 47,
         "passed_consistency_checks": 47,

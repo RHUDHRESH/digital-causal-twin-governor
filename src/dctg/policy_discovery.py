@@ -650,10 +650,10 @@ def discover_policy_for_state(
     ]
     # Fill remaining init slots with random clipped schedules (including aggressive un-tapered ones)
     while len(seed_profiles) < n_init:
-        c1 = float(rng.uniform(b * 0.72, c_hi))
-        c2 = float(rng.uniform(c_lo, min(c_hi, c1 * 1.02)))
-        c3 = float(rng.uniform(c_lo, min(c_hi, c2 * 1.00)))
-        c4 = float(rng.uniform(c_lo, min(c_hi, c3 * 0.98)))
+        c1 = float(rng.uniform(min(c_hi, max(c_lo, b * 0.72)), c_hi))
+        c2 = float(rng.uniform(c_lo, max(c_lo, min(c_hi, c1 * 1.02))))
+        c3 = float(rng.uniform(c_lo, max(c_lo, min(c_hi, c2 * 1.00))))
+        c4 = float(rng.uniform(c_lo, max(c_lo, min(c_hi, c3 * 0.98))))
         seed_profiles.append([c1, c2, c3, c4])
 
     eval_X: List[List[float]] = []

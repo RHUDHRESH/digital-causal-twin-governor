@@ -48,15 +48,22 @@ logging.basicConfig(
 )
 logger = logging.getLogger("run_bold_bet3")
 
+# Register Matplotlib's bundled DejaVu/STIX TTF fonts explicitly for sandbox portability
+import matplotlib.font_manager as _fm
+_mpl_ttf = Path(matplotlib.get_data_path()) / "fonts" / "ttf"
+if _mpl_ttf.exists():
+    for _ttf in _mpl_ttf.glob("*.ttf"):
+        try:
+            _fm.fontManager.addfont(str(_ttf))
+        except Exception:
+            pass
+
 # Publication styling consistent with DCTG suite
 plt.rcParams.update(
     {
         "font.family": "sans-serif",
-        "font.sans-serif": ["Segoe UI", "Arial", "Calibri", "Tahoma"],
-        "mathtext.fontset": "custom",
-        "mathtext.rm": "Segoe UI",
-        "mathtext.it": "Segoe UI:italic",
-        "mathtext.bf": "Segoe UI:bold",
+        "font.sans-serif": ["DejaVu Sans", "Segoe UI", "Arial"],
+        "mathtext.fontset": "dejavusans",
         "axes.unicode_minus": False,
         "font.size": 9.5,
         "axes.titlesize": 11.0,
@@ -166,9 +173,9 @@ def plot_study_a_policy_discovery(study_a: Dict[str, Any], out_path: Path) -> No
             cmp = states[sid]["comparison"]
             mat_pl[r_i, c_i] = cmp["plating_lli_reduction_pct"]
             cell_texts[r_i][c_i] = (
-                f"Plating: −{cmp['plating_lli_reduction_pct']:.1f}%\n"
-                f"Total LLI: −{cmp['total_lli_reduction_pct']:.1f}%\n"
-                f"Margin: +{cmp['anode_margin_gain_mv']:.0f} mV\n"
+                f"Plating: {-cmp['plating_lli_reduction_pct']:+.1f}%\n"
+                f"Total LLI: {-cmp['total_lli_reduction_pct']:+.1f}%\n"
+                f"Margin: {cmp['anode_margin_gain_mv']:+.0f} mV\n"
                 f"Time Δt: {cmp['charge_time_diff_pct']:+.1f}%"
             )
 
@@ -396,6 +403,7 @@ def plot_study_b_scaling_and_loco(study_b: Dict[str, Any], out_path: Path) -> No
     ax_a.set_xscale("log")
     ax_a.set_xticks([8, 16, 32, 56, 79])
     ax_a.get_xaxis().set_major_formatter(mtick.ScalarFormatter())
+    ax_a.xaxis.set_minor_formatter(mtick.NullFormatter())
     ax_a.set_xlim(6.5, 92)
     y_top_a = max(float(np.max(lgb_m + lgb_s)), y_ref + 0.7) * 1.12
     y_bot_a = max(0.0, float(np.min(pih_m - pih_s)) * 0.78)
@@ -445,7 +453,7 @@ def plot_study_b_scaling_and_loco(study_b: Dict[str, Any], out_path: Path) -> No
     ax_b2.set_ylabel("Mean 90% Conformal Width [% SOH]", color="#B45309")
     ax_b2.tick_params(axis="y", labelcolor="#B45309")
     for i, w_val in enumerate(widths_b):
-        offset_y = max(widths_b) * 0.055 if i % 2 == 0 else -max(widths_b) * 0.085
+        offset_y = max(widths_b) * 0.08 if i in (0, 4) else -max(widths_b) * 0.085
         va_align = "bottom" if offset_y > 0 else "top"
         ax_b2.text(i, w_val + offset_y, f"W={w_val:.1f}%", ha="center", va=va_align, fontsize=7.4, fontweight="bold", color="#B45309")
 

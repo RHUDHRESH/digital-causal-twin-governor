@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any, Dict, List
 
 from fastapi import APIRouter, Depends
@@ -10,6 +12,22 @@ from backend.app.deps import get_runtime
 from backend.app.engine_runtime import EngineRuntime
 
 router = APIRouter(prefix="/collab", tags=["Collaborative Fleet & JEPA"])
+_EXP_DIR = Path(__file__).resolve().parents[3] / "artifacts" / "experiments"
+
+
+@router.get("/bold-bets")
+def get_bold_bets_summary() -> Dict[str, Any]:
+    """Return verified JSON summaries for Bold Bets 1, 2, and 3."""
+    out: Dict[str, Any] = {}
+    for key, fname in [
+        ("bold_bet_1_virtual_autopsy", "bold_bet1_virtual_autopsy.json"),
+        ("bold_bet_2_pack_cascade", "bold_bet2_pack_cascade.json"),
+        ("bold_bet_3_discovery_scaling", "bold_bet3_discovery_scaling.json"),
+    ]:
+        p = _EXP_DIR / fname
+        if p.exists():
+            out[key] = json.loads(p.read_text(encoding="utf-8"))
+    return {"n_bold_bets_loaded": len(out), "bold_bets": out}
 
 
 @router.get("/summary")
