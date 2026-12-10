@@ -1,0 +1,25 @@
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Large raw downloaded archives (>100MB GitHub limit) — reproducible via scripts/find_and_download_open_batteries.py
+# Manifest checksums remain tracked in data/manifest.json and consolidated lakehouse in data/consolidated/
+data/raw/
+
+# Legacy 1/10 Qualia export (local audit input only)
+legacy_qualia.zip
+legacy_qualia_extracted/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,2175 @@
+{
+  "metadata": {
+    "total_cycles": 131356,
+    "total_cells": 133,
+    "chemistries": [
+      "LCO",
+      "LFP",
+      "NCA",
+      "NMC",
+      "NMC_LCO"
+    ],
+    "labs": [
+      "CALB",
+      "CALCE",
+      "HNEI",
+      "NASA_PCoE",
+      "SNL",
+      "UL_PUR"
+    ],
+    "split_integrity": {
+      "zero_leakage_cell_disjoint": true,
+      "overlaps": {
+        "train_test_overlap": 0,
+        "train_cal_overlap": 0,
+        "cal_test_overlap": 0
+      },
+      "n_train_cells": 79,
+      "n_cal_cells": 27,
+      "n_test_cells": 27,
+      "train_cells": [
+        "CALB__CALB_0_B183",
+        "CALB__CALB_0_B184",
+        "CALB__CALB_0_B185",
+        "CALB__CALB_0_B188",
+        "CALB__CALB_0_B190",
+        "CALB__CALB_25_T25-2",
+        "CALB__CALB_35_B173",
+        "CALB__CALB_35_B175",
+        "CALB__CALB_35_B222",
+        "CALB__CALB_35_B223",
+        "CALB__CALB_35_B227",
+        "CALB__CALB_35_B229",
+        "CALB__CALB_35_B230",
+        "CALB__CALB_35_B247",
+        "CALB__CALB_35_B248",
+        "CALB__CALB_35_B250",
+        "CALB__CALB_45_B255",
+        "CALCE__CALCE_CS2_33",
+        "CALCE__CALCE_CS2_34",
+        "CALCE__CALCE_CS2_37",
+        "CALCE__CALCE_CS2_38",
+        "CALCE__CALCE_CX2_33",
+        "CALCE__CALCE_CX2_37",
+        "CALCE__CALCE_CX2_38",
+        "HNEI__HNEI_18650_NMC_LCO_25C_0-100_0.5-1.5C_e",
+        "HNEI__HNEI_18650_NMC_LCO_25C_0-100_0.5-1.5C_f",
+        "HNEI__HNEI_18650_NMC_LCO_25C_0-100_0.5-1.5C_j",
+        "HNEI__HNEI_18650_NMC_LCO_25C_0-100_0.5-1.5C_l",
+        "HNEI__HNEI_18650_NMC_LCO_25C_0-100_0.5-1.5C_n",
+        "HNEI__HNEI_18650_NMC_LCO_25C_0-100_0.5-1.5C_o",
+        "HNEI__HNEI_18650_NMC_LCO_25C_0-100_0.5-1.5C_p",
+        "HNEI__HNEI_18650_NMC_LCO_25C_0-100_0.5-1.5C_t",
+        "NASA_PCoE__B0018",
+        "NASA_PCoE__B0025",
+        "NASA_PCoE__B0027",
+        "NASA_PCoE__B0028",
+        "SNL__SNL_18650_LFP_25C_0-100_0.5-0.5C_a",
+        "SNL__SNL_18650_LFP_25C_0-100_0.5-1C_b",
+        "SNL__SNL_18650_LFP_25C_0-100_0.5-2C_b",
+        "SNL__SNL_18650_LFP_25C_0-100_0.5-3C_c",
+        "SNL__SNL_18650_LFP_35C_0-100_0.5-1C_a",
+        "SNL__SNL_18650_LFP_35C_0-100_0.5-1C_b",
+        "SNL__SNL_18650_LFP_35C_0-100_0.5-1C_c",
+        "SNL__SNL_18650_LFP_35C_0-100_0.5-1C_d",
+        "SNL__SNL_18650_LFP_35C_0-100_0.5-2C_a",
+        "SNL__SNL_18650_LFP_35C_0-100_0.5-2C_b",
+        "SNL__SNL_18650_NCA_15C_0-100_0.5-1C_a",
+        "SNL__SNL_18650_NCA_15C_0-100_0.5-2C_a",
+        "SNL__SNL_18650_NCA_25C_0-100_0.5-0.5C_a",
+        "SNL__SNL_18650_NCA_25C_0-100_0.5-0.5C_b",
+        "SNL__SNL_18650_NCA_25C_0-100_0.5-1C_b",
+        "SNL__SNL_18650_NCA_25C_0-100_0.5-1C_c",
+        "SNL__SNL_18650_NCA_25C_0-100_0.5-1C_d",
+        "SNL__SNL_18650_NCA_25C_0-100_0.5-2C_b",
+        "SNL__SNL_18650_NCA_25C_20-80_0.5-0.5C_a",
+        "SNL__SNL_18650_NCA_25C_20-80_0.5-0.5C_b",
+        "SNL__SNL_18650_NCA_25C_20-80_0.5-0.5C_c",
+        "SNL__SNL_18650_NCA_35C_0-100_0.5-1C_b",
+        "SNL__SNL_18650_NCA_35C_0-100_0.5-1C_d",
+        "SNL__SNL_18650_NCA_35C_0-100_0.5-2C_b",
+        "SNL__SNL_18650_NMC_15C_0-100_0.5-2C_a",
+        "SNL__SNL_18650_NMC_15C_0-100_0.5-2C_b",
+        "SNL__SNL_18650_NMC_25C_0-100_0.5-0.5C_b",
+        "SNL__SNL_18650_NMC_25C_0-100_0.5-1C_a",
+        "SNL__SNL_18650_NMC_25C_0-100_0.5-1C_b",
+        "SNL__SNL_18650_NMC_25C_0-100_0.5-1C_c",
+        "SNL__SNL_18650_NMC_25C_0-100_0.5-2C_a",
+        "SNL__SNL_18650_NMC_25C_0-100_0.5-2C_b",
+        "SNL__SNL_18650_NMC_25C_0-100_0.5-3C_c",
+        "SNL__SNL_18650_NMC_25C_0-100_0.5-3C_d",
+        "SNL__SNL_18650_NMC_35C_0-100_0.5-1C_d",
+        "SNL__SNL_18650_NMC_35C_0-100_0.5-2C_a",
+        "SNL__SNL_18650_NMC_35C_0-100_0.5-2C_b",
+        "UL_PUR__UL-PUR_N10-NA7_18650_NCA_23C_0-100_0.5-0.5C_g",
+        "UL_PUR__UL-PUR_N15-EX4_18650_NCA_23C_0-100_0.5-0.5C_d",
+        "UL_PUR__UL-PUR_N15-OV3_18650_NCA_23C_0-100_0.5-0.5C_c",
+        "UL_PUR__UL-PUR_N20-EX2_18650_NCA_23C_0-100_0.5-0.5C_b",
+        "UL_PUR__UL-PUR_N20-NA6_18650_NCA_23C_0-100_0.5-0.5C_f",
+        "UL_PUR__UL-PUR_N20-OV1_18650_NCA_23C_0-100_0.5-0.5C_a"
+      ],
+      "cal_cells": [
+        "CALB__CALB_0_B187",
+        "CALB__CALB_25_T25-1",
+        "CALB__CALB_35_B228",
+        "CALB__CALB_35_B249",
+        "CALB__CALB_45_B253",
+        "CALCE__CALCE_CS2_35",
+        "CALCE__CALCE_CX2_35",
+        "CALCE__CALCE_CX2_36",
+        "HNEI__HNEI_18650_NMC_LCO_25C_0-100_0.5-1.5C_b",
+        "HNEI__HNEI_18650_NMC_LCO_25C_0-100_0.5-1.5C_c",
+        "HNEI__HNEI_18650_NMC_LCO_25C_0-100_0.5-1.5C_s",
+        "NASA_PCoE__B0007",
+        "NASA_PCoE__B0026",
+        "SNL__SNL_18650_LFP_15C_0-100_0.5-2C_b",
+        "SNL__SNL_18650_LFP_25C_0-100_0.5-1C_c",
+        "SNL__SNL_18650_LFP_25C_0-100_0.5-2C_a",
+        "SNL__SNL_18650_LFP_25C_0-100_0.5-3C_b",
+        "SNL__SNL_18650_NCA_15C_0-100_0.5-1C_b",
+        "SNL__SNL_18650_NCA_25C_0-100_0.5-2C_a",
+        "SNL__SNL_18650_NCA_35C_0-100_0.5-1C_a",
+        "SNL__SNL_18650_NCA_35C_0-100_0.5-2C_a",
+        "SNL__SNL_18650_NMC_15C_0-100_0.5-1C_a",
+        "SNL__SNL_18650_NMC_25C_0-100_0.5-3C_b",
+        "SNL__SNL_18650_NMC_35C_0-100_0.5-1C_b",
+        "SNL__SNL_18650_NMC_35C_0-100_0.5-1C_c",
+        "UL_PUR__UL-PUR_N10-OV8_18650_NCA_23C_0-100_0.5-0.5C_h",
+        "UL_PUR__UL-PUR_N15-NA10_18650_NCA_23C_0-100_0.5-0.5C_j"
+      ],
+      "test_cells": [
+        "CALB__CALB_0_B182",
+        "CALB__CALB_0_B189",
+        "CALB__CALB_35_B174",
+        "CALB__CALB_35_B224",
+        "CALB__CALB_45_B256",
+        "CALCE__CALCE_CS2_36",
+        "CALCE__CALCE_CX2_16",
+        "CALCE__CALCE_CX2_34",
+        "HNEI__HNEI_18650_NMC_LCO_25C_0-100_0.5-1.5C_a",
+        "HNEI__HNEI_18650_NMC_LCO_25C_0-100_0.5-1.5C_d",
+        "HNEI__HNEI_18650_NMC_LCO_25C_0-100_0.5-1.5C_g",
+        "NASA_PCoE__B0005",
+        "NASA_PCoE__B0006",
+        "SNL__SNL_18650_LFP_25C_0-100_0.5-1C_a",
+        "SNL__SNL_18650_LFP_25C_0-100_0.5-1C_d",
+        "SNL__SNL_18650_LFP_25C_0-100_0.5-3C_a",
+        "SNL__SNL_18650_LFP_25C_0-100_0.5-3C_d",
+        "SNL__SNL_18650_NCA_15C_0-100_0.5-2C_b",
+        "SNL__SNL_18650_NCA_25C_0-100_0.5-1C_a",
+        "SNL__SNL_18650_NCA_25C_20-80_0.5-0.5C_d",
+        "SNL__SNL_18650_NCA_35C_0-100_0.5-1C_c",
+        "SNL__SNL_18650_NMC_15C_0-100_0.5-1C_b",
+        "SNL__SNL_18650_NMC_25C_0-100_0.5-1C_d",
+        "SNL__SNL_18650_NMC_25C_0-100_0.5-3C_a",
+        "SNL__SNL_18650_NMC_35C_0-100_0.5-1C_a",
+        "UL_PUR__UL-PUR_N10-EX9_18650_NCA_23C_0-100_0.5-0.5C_i",
+        "UL_PUR__UL-PUR_N20-NA5_18650_NCA_23C_0-100_0.5-0.5C_e"
+      ]
+    },
+    "runtime_seconds": 208.28
+  },
+  "task_a1_diagnostic_soh": {
+    "task": "Task A1 \u2014 Instantaneous Diagnostic SOH (No Capacity Counter)",
+    "n_train_cells": 79,
+    "n_cal_cells": 27,
+    "n_test_cells": 27,
+    "n_train_cycles": 74063,
+    "n_cal_cycles": 28098,
+    "n_test_cycles": 29195,
+    "physics_prior_params": {
+      "LCO": {
+        "c0": 1.00001,
+        "a_sei": 0.002547,
+        "ea_j_mol": 15000.0,
+        "a_cyc": 0.0002999
+      },
+      "LFP": {
+        "c0": 1.00159,
+        "a_sei": 0.000979,
+        "ea_j_mol": 53632.4,
+        "a_cyc": 1.17e-05
+      },
+      "NCA": {
+        "c0": 1.03774,
+        "a_sei": 0.011016,
+        "ea_j_mol": 0.0,
+        "a_cyc": 0.0
+      },
+      "NMC": {
+        "c0": 1.01784,
+        "a_sei": 0.007374,
+        "ea_j_mol": 0.0,
+        "a_cyc": 0.0
+      },
+      "NMC_LCO": {
+        "c0": 1.00796,
+        "a_sei": 0.002339,
+        "ea_j_mol": 15000.0,
+        "a_cyc": 0.000506
+      }
+    },
+    "pih_top_features": {
+      "phys_pred_a1": 0.07272,
+      "arrhenius_sei_proxy": 0.0447,
+      "dqdv_pk_h_norm": 0.04459,
+      "cycle_index": 0.03633,
+      "ir_norm": 0.03228,
+      "v_mean_discharge_v": 0.03163,
+      "v_mean_frac": 0.03152,
+      "coulombic_efficiency": 0.02752,
+      "v_min_v": 0.02665,
+      "dqdv_pk_h_ratio": 0.02637,
+      "v_span_v": 0.02561,
+      "dqdv_peak_v": 0.02506,
+      "dqdv_am_norm": 0.02347,
+      "dir_vs_init": 0.02331,
+      "dv_peak_vs_init": 0.02134
+    },
+    "models": {
+      "Physics-Arrhenius-SEI": {
+        "model_name": "Physics-Arrhenius-SEI",
+        "passed_all_laya_gates": false,
+        "passed_chem_gate": false,
+        "passed_stage_gate": true,
+        "metrics": {
+          "n_test_samples": 29195,
+          "n_test_cells": 27,
+          "cell_weighted_mae": 0.046589,
+          "cell_weighted_rmse": 0.056348,
+          "sample_mae": 0.040096,
+          "sample_rmse": 0.065194,
+          "marginal_coverage": 0.9428,
+          "mean_interval_width": 0.248797,
+          "abstention_rate": 0.0,
+          "physics_violation_rate": 0.0
+        },
+        "checks_chem": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": false
+        },
+        "checks_stage": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true
+        },
+        "regime_by_chemistry": {
+          "LCO": {
+            "n": 3810,
+            "mae": 0.09172,
+            "coverage": 0.6843,
+            "mean_width": 0.24887
+          },
+          "LFP": {
+            "n": 15214,
+            "mae": 0.03059,
+            "coverage": 0.9915,
+            "mean_width": 0.24885
+          },
+          "NCA": {
+            "n": 3868,
+            "mae": 0.0519,
+            "coverage": 0.9527,
+            "mean_width": 0.24858
+          },
+          "NMC": {
+            "n": 3055,
+            "mae": 0.03027,
+            "coverage": 0.9493,
+            "mean_width": 0.2487
+          },
+          "NMC_LCO": {
+            "n": 3248,
+            "mae": 0.01925,
+            "coverage": 1.0,
+            "mean_width": 0.24883
+          }
+        },
+        "regime_by_soh_stage": {
+          "Aging(0.70-0.80)": {
+            "n": 3534,
+            "mae": 0.082,
+            "coverage": 0.82,
+            "mean_width": 0.24887
+          },
+          "EOL_Severe(<0.70)": {
+            "n": 3034,
+            "mae": 0.06972,
+            "coverage": 0.8273,
+            "mean_width": 0.24887
+          },
+          "EarlyLife(>=0.90)": {
+            "n": 14977,
+            "mae": 0.01898,
+            "coverage": 0.9824,
+            "mean_width": 0.24873
+          },
+          "MidLife(0.80-0.90)": {
+            "n": 7650,
+            "mae": 0.05034,
+            "coverage": 0.9677,
+            "mean_width": 0.24887
+          }
+        },
+        "refusal_reasons": [
+          "Regime 'LCO' coverage 0.684 < 0.78 (n=3810)"
+        ]
+      },
+      "Ridge-Linear": {
+        "model_name": "Ridge-Linear",
+        "passed_all_laya_gates": true,
+        "passed_chem_gate": true,
+        "passed_stage_gate": true,
+        "metrics": {
+          "n_test_samples": 29195,
+          "n_test_cells": 27,
+          "cell_weighted_mae": 0.042544,
+          "cell_weighted_rmse": 0.049387,
+          "sample_mae": 0.044458,
+          "sample_rmse": 0.057339,
+          "marginal_coverage": 0.9729,
+          "mean_interval_width": 0.238678,
+          "abstention_rate": 0.0,
+          "physics_violation_rate": 0.0,
+          "baseline_cell_weighted_mae": 0.046589,
+          "relative_mae_improvement": 0.0868
+        },
+        "checks_chem": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "checks_stage": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "regime_by_chemistry": {
+          "LCO": {
+            "n": 3810,
+            "mae": 0.05449,
+            "coverage": 0.9504,
+            "mean_width": 0.24031
+          },
+          "LFP": {
+            "n": 15214,
+            "mae": 0.04157,
+            "coverage": 0.9982,
+            "mean_width": 0.23702
+          },
+          "NCA": {
+            "n": 3868,
+            "mae": 0.04949,
+            "coverage": 0.9224,
+            "mean_width": 0.24129
+          },
+          "NMC": {
+            "n": 3055,
+            "mae": 0.02587,
+            "coverage": 0.9889,
+            "mean_width": 0.23882
+          },
+          "NMC_LCO": {
+            "n": 3248,
+            "mae": 0.05769,
+            "coverage": 0.9261,
+            "mean_width": 0.24129
+          }
+        },
+        "regime_by_soh_stage": {
+          "Aging(0.70-0.80)": {
+            "n": 3534,
+            "mae": 0.05011,
+            "coverage": 0.9901,
+            "mean_width": 0.24129
+          },
+          "EOL_Severe(<0.70)": {
+            "n": 3034,
+            "mae": 0.07651,
+            "coverage": 0.7956,
+            "mean_width": 0.24129
+          },
+          "EarlyLife(>=0.90)": {
+            "n": 14977,
+            "mae": 0.04181,
+            "coverage": 0.9929,
+            "mean_width": 0.23621
+          },
+          "MidLife(0.80-0.90)": {
+            "n": 7650,
+            "mae": 0.03431,
+            "coverage": 0.9963,
+            "mean_width": 0.24126
+          }
+        },
+        "refusal_reasons": []
+      },
+      "LightGBM-Direct": {
+        "model_name": "LightGBM-Direct",
+        "passed_all_laya_gates": false,
+        "passed_chem_gate": false,
+        "passed_stage_gate": true,
+        "metrics": {
+          "n_test_samples": 29195,
+          "n_test_cells": 27,
+          "cell_weighted_mae": 0.02098,
+          "cell_weighted_rmse": 0.027364,
+          "sample_mae": 0.01566,
+          "sample_rmse": 0.026738,
+          "marginal_coverage": 0.9506,
+          "mean_interval_width": 0.109693,
+          "abstention_rate": 0.0,
+          "physics_violation_rate": 0.0,
+          "baseline_cell_weighted_mae": 0.046589,
+          "relative_mae_improvement": 0.5497
+        },
+        "checks_chem": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": false,
+          "beats_physics_baseline": true
+        },
+        "checks_stage": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "regime_by_chemistry": {
+          "LCO": {
+            "n": 3810,
+            "mae": 0.03516,
+            "coverage": 0.7669,
+            "mean_width": 0.10969
+          },
+          "LFP": {
+            "n": 15214,
+            "mae": 0.01122,
+            "coverage": 0.9988,
+            "mean_width": 0.10969
+          },
+          "NCA": {
+            "n": 3868,
+            "mae": 0.02225,
+            "coverage": 0.8914,
+            "mean_width": 0.10969
+          },
+          "NMC": {
+            "n": 3055,
+            "mae": 0.01166,
+            "coverage": 0.9813,
+            "mean_width": 0.10969
+          },
+          "NMC_LCO": {
+            "n": 3248,
+            "mae": 0.00952,
+            "coverage": 0.9818,
+            "mean_width": 0.10969
+          }
+        },
+        "regime_by_soh_stage": {
+          "Aging(0.70-0.80)": {
+            "n": 3534,
+            "mae": 0.02155,
+            "coverage": 0.9253,
+            "mean_width": 0.10969
+          },
+          "EOL_Severe(<0.70)": {
+            "n": 3034,
+            "mae": 0.02549,
+            "coverage": 0.8794,
+            "mean_width": 0.10969
+          },
+          "EarlyLife(>=0.90)": {
+            "n": 14977,
+            "mae": 0.01155,
+            "coverage": 0.9669,
+            "mean_width": 0.10969
+          },
+          "MidLife(0.80-0.90)": {
+            "n": 7650,
+            "mae": 0.01708,
+            "coverage": 0.9584,
+            "mean_width": 0.10969
+          }
+        },
+        "refusal_reasons": [
+          "Regime 'LCO' coverage 0.767 < 0.78 (n=3810)"
+        ]
+      },
+      "DCTG-PIH": {
+        "model_name": "DCTG-PIH",
+        "passed_all_laya_gates": true,
+        "passed_chem_gate": true,
+        "passed_stage_gate": true,
+        "metrics": {
+          "n_test_samples": 29195,
+          "n_test_cells": 27,
+          "cell_weighted_mae": 0.018148,
+          "cell_weighted_rmse": 0.022415,
+          "sample_mae": 0.01453,
+          "sample_rmse": 0.02549,
+          "marginal_coverage": 0.9678,
+          "mean_interval_width": 0.146337,
+          "abstention_rate": 0.0,
+          "physics_violation_rate": 0.0,
+          "baseline_cell_weighted_mae": 0.046589,
+          "relative_mae_improvement": 0.6105
+        },
+        "checks_chem": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "checks_stage": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "regime_by_chemistry": {
+          "LCO": {
+            "n": 3810,
+            "mae": 0.04065,
+            "coverage": 0.8273,
+            "mean_width": 0.15702
+          },
+          "LFP": {
+            "n": 15214,
+            "mae": 0.00902,
+            "coverage": 1.0,
+            "mean_width": 0.16334
+          },
+          "NCA": {
+            "n": 3868,
+            "mae": 0.01591,
+            "coverage": 0.9816,
+            "mean_width": 0.15602
+          },
+          "NMC": {
+            "n": 3055,
+            "mae": 0.01356,
+            "coverage": 0.9326,
+            "mean_width": 0.11266
+          },
+          "NMC_LCO": {
+            "n": 3248,
+            "mae": 0.00896,
+            "coverage": 0.9982,
+            "mean_width": 0.07429
+          }
+        },
+        "regime_by_soh_stage": {
+          "Aging(0.70-0.80)": {
+            "n": 3534,
+            "mae": 0.01947,
+            "coverage": 0.9935,
+            "mean_width": 0.25376
+          },
+          "EOL_Severe(<0.70)": {
+            "n": 3034,
+            "mae": 0.02273,
+            "coverage": 0.9934,
+            "mean_width": 0.20461
+          },
+          "EarlyLife(>=0.90)": {
+            "n": 14977,
+            "mae": 0.01004,
+            "coverage": 0.96,
+            "mean_width": 0.08486
+          },
+          "MidLife(0.80-0.90)": {
+            "n": 7650,
+            "mae": 0.01779,
+            "coverage": 0.9609,
+            "mean_width": 0.19396
+          }
+        },
+        "refusal_reasons": []
+      },
+      "DCTG-PIH (Online-ACI)": {
+        "model_name": "DCTG-PIH (Online-ACI)",
+        "passed_all_laya_gates": true,
+        "passed_chem_gate": true,
+        "passed_stage_gate": true,
+        "metrics": {
+          "n_test_samples": 29195,
+          "n_test_cells": 27,
+          "cell_weighted_mae": 0.018148,
+          "cell_weighted_rmse": 0.022415,
+          "sample_mae": 0.01453,
+          "sample_rmse": 0.02549,
+          "marginal_coverage": 0.9081,
+          "mean_interval_width": 0.039745,
+          "abstention_rate": 0.0,
+          "physics_violation_rate": 0.0,
+          "baseline_cell_weighted_mae": 0.046589,
+          "relative_mae_improvement": 0.6105
+        },
+        "checks_chem": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "checks_stage": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "regime_by_chemistry": {
+          "LCO": {
+            "n": 3810,
+            "mae": 0.04065,
+            "coverage": 0.8722,
+            "mean_width": 0.10021
+          },
+          "LFP": {
+            "n": 15214,
+            "mae": 0.00902,
+            "coverage": 0.9169,
+            "mean_width": 0.02385
+          },
+          "NCA": {
+            "n": 3868,
+            "mae": 0.01591,
+            "coverage": 0.9054,
+            "mean_width": 0.05113
+          },
+          "NMC": {
+            "n": 3055,
+            "mae": 0.01356,
+            "coverage": 0.9123,
+            "mean_width": 0.03826
+          },
+          "NMC_LCO": {
+            "n": 3248,
+            "mae": 0.00896,
+            "coverage": 0.9086,
+            "mean_width": 0.03112
+          }
+        },
+        "regime_by_soh_stage": {
+          "Aging(0.70-0.80)": {
+            "n": 3534,
+            "mae": 0.01947,
+            "coverage": 0.8928,
+            "mean_width": 0.0498
+          },
+          "EOL_Severe(<0.70)": {
+            "n": 3034,
+            "mae": 0.02273,
+            "coverage": 0.8902,
+            "mean_width": 0.06902
+          },
+          "EarlyLife(>=0.90)": {
+            "n": 14977,
+            "mae": 0.01004,
+            "coverage": 0.9206,
+            "mean_width": 0.02906
+          },
+          "MidLife(0.80-0.90)": {
+            "n": 7650,
+            "mae": 0.01779,
+            "coverage": 0.8979,
+            "mean_width": 0.0444
+          }
+        },
+        "refusal_reasons": []
+      },
+      "DCTG-CausalNet (Split)": {
+        "model_name": "DCTG-CausalNet (Split)",
+        "passed_all_laya_gates": true,
+        "passed_chem_gate": true,
+        "passed_stage_gate": true,
+        "metrics": {
+          "n_test_samples": 29195,
+          "n_test_cells": 27,
+          "cell_weighted_mae": 0.013382,
+          "cell_weighted_rmse": 0.016188,
+          "sample_mae": 0.011023,
+          "sample_rmse": 0.018761,
+          "marginal_coverage": 0.9641,
+          "mean_interval_width": 0.125727,
+          "abstention_rate": 0.0,
+          "physics_violation_rate": 0.0,
+          "baseline_cell_weighted_mae": 0.046589,
+          "relative_mae_improvement": 0.7128
+        },
+        "checks_chem": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "checks_stage": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "regime_by_chemistry": {
+          "LCO": {
+            "n": 3810,
+            "mae": 0.02519,
+            "coverage": 0.8433,
+            "mean_width": 0.09107
+          },
+          "LFP": {
+            "n": 15214,
+            "mae": 0.00612,
+            "coverage": 1.0,
+            "mean_width": 0.16041
+          },
+          "NCA": {
+            "n": 3868,
+            "mae": 0.01381,
+            "coverage": 0.9511,
+            "mean_width": 0.10876
+          },
+          "NMC": {
+            "n": 3055,
+            "mae": 0.01762,
+            "coverage": 0.9159,
+            "mean_width": 0.07748
+          },
+          "NMC_LCO": {
+            "n": 3248,
+            "mae": 0.00784,
+            "coverage": 0.9985,
+            "mean_width": 0.06948
+          }
+        },
+        "regime_by_soh_stage": {
+          "Aging(0.70-0.80)": {
+            "n": 3534,
+            "mae": 0.01836,
+            "coverage": 0.9847,
+            "mean_width": 0.20712
+          },
+          "EOL_Severe(<0.70)": {
+            "n": 3034,
+            "mae": 0.01603,
+            "coverage": 0.9967,
+            "mean_width": 0.13047
+          },
+          "EarlyLife(>=0.90)": {
+            "n": 14977,
+            "mae": 0.0077,
+            "coverage": 0.9659,
+            "mean_width": 0.089
+          },
+          "MidLife(0.80-0.90)": {
+            "n": 7650,
+            "mae": 0.01216,
+            "coverage": 0.9382,
+            "mean_width": 0.15815
+          }
+        },
+        "refusal_reasons": []
+      },
+      "DCTG-CausalNet (Online-ACI)": {
+        "model_name": "DCTG-CausalNet (Online-ACI)",
+        "passed_all_laya_gates": true,
+        "passed_chem_gate": true,
+        "passed_stage_gate": true,
+        "metrics": {
+          "n_test_samples": 29195,
+          "n_test_cells": 27,
+          "cell_weighted_mae": 0.013382,
+          "cell_weighted_rmse": 0.016188,
+          "sample_mae": 0.011023,
+          "sample_rmse": 0.018761,
+          "marginal_coverage": 0.9076,
+          "mean_interval_width": 0.033015,
+          "abstention_rate": 0.0,
+          "physics_violation_rate": 0.0,
+          "baseline_cell_weighted_mae": 0.046589,
+          "relative_mae_improvement": 0.7128
+        },
+        "checks_chem": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "checks_stage": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "regime_by_chemistry": {
+          "LCO": {
+            "n": 3810,
+            "mae": 0.02519,
+            "coverage": 0.8916,
+            "mean_width": 0.06832
+          },
+          "LFP": {
+            "n": 15214,
+            "mae": 0.00612,
+            "coverage": 0.9083,
+            "mean_width": 0.01846
+          },
+          "NCA": {
+            "n": 3868,
+            "mae": 0.01381,
+            "coverage": 0.9108,
+            "mean_width": 0.05062
+          },
+          "NMC": {
+            "n": 3055,
+            "mae": 0.01762,
+            "coverage": 0.9211,
+            "mean_width": 0.04748
+          },
+          "NMC_LCO": {
+            "n": 3248,
+            "mae": 0.00784,
+            "coverage": 0.9067,
+            "mean_width": 0.02523
+          }
+        },
+        "regime_by_soh_stage": {
+          "Aging(0.70-0.80)": {
+            "n": 3534,
+            "mae": 0.01836,
+            "coverage": 0.9041,
+            "mean_width": 0.04957
+          },
+          "EOL_Severe(<0.70)": {
+            "n": 3034,
+            "mae": 0.01603,
+            "coverage": 0.882,
+            "mean_width": 0.05043
+          },
+          "EarlyLife(>=0.90)": {
+            "n": 14977,
+            "mae": 0.0077,
+            "coverage": 0.9159,
+            "mean_width": 0.02464
+          },
+          "MidLife(0.80-0.90)": {
+            "n": 7650,
+            "mae": 0.01216,
+            "coverage": 0.9033,
+            "mean_width": 0.03485
+          }
+        },
+        "refusal_reasons": []
+      }
+    }
+  },
+  "task_a2_horizon50_forecast": {
+    "task": "Task A2 \u2014 Multi-Step SOH Forecasting (+50 Cycles Ahead)",
+    "horizon_cycles": 50,
+    "n_train_cells": 76,
+    "n_cal_cells": 26,
+    "n_test_cells": 27,
+    "n_train_cycles": 70179,
+    "n_cal_cycles": 26770,
+    "n_test_cycles": 27845,
+    "pih_top_features": {
+      "phys_delta_50": 0.05583,
+      "arrhenius_sei_proxy": 0.05147,
+      "soh_fade_rate_overall": 0.04393,
+      "cycle_index": 0.03951,
+      "v_mean_frac": 0.03919,
+      "soh_slope_50": 0.03788,
+      "dqdv_peak_v": 0.03416,
+      "ir_norm": 0.03367,
+      "dqdv_am_norm": 0.03285,
+      "dqdv_pk_h_norm": 0.03187,
+      "v_mean_discharge_v": 0.0292,
+      "ir_ratio_vs_init": 0.02838,
+      "soh_slope_30": 0.02483,
+      "phys_pred_a2": 0.0244,
+      "dqdv_pk_h_ratio": 0.02374
+    },
+    "models": {
+      "Physics-Arrhenius-SEI": {
+        "model_name": "Physics-Arrhenius-SEI",
+        "passed_all_laya_gates": true,
+        "passed_chem_gate": true,
+        "passed_stage_gate": true,
+        "metrics": {
+          "n_test_samples": 27845,
+          "n_test_cells": 27,
+          "cell_weighted_mae": 0.021482,
+          "cell_weighted_rmse": 0.026875,
+          "sample_mae": 0.009042,
+          "sample_rmse": 0.020732,
+          "marginal_coverage": 0.9657,
+          "mean_interval_width": 0.093081,
+          "abstention_rate": 0.0,
+          "physics_violation_rate": 0.0
+        },
+        "checks_chem": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true
+        },
+        "checks_stage": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true
+        },
+        "regime_by_chemistry": {
+          "LCO": {
+            "n": 3560,
+            "mae": 0.02527,
+            "coverage": 0.8517,
+            "mean_width": 0.09308
+          },
+          "LFP": {
+            "n": 15014,
+            "mae": 0.00243,
+            "coverage": 0.9995,
+            "mean_width": 0.09308
+          },
+          "NCA": {
+            "n": 3568,
+            "mae": 0.01993,
+            "coverage": 0.9145,
+            "mean_width": 0.09308
+          },
+          "NMC": {
+            "n": 2605,
+            "mae": 0.01007,
+            "coverage": 0.9693,
+            "mean_width": 0.09308
+          },
+          "NMC_LCO": {
+            "n": 3098,
+            "mae": 0.00903,
+            "coverage": 0.9893,
+            "mean_width": 0.09308
+          }
+        },
+        "regime_by_soh_stage": {
+          "Aging(0.70-0.80)": {
+            "n": 3534,
+            "mae": 0.01501,
+            "coverage": 0.9468,
+            "mean_width": 0.09308
+          },
+          "EOL_Severe(<0.70)": {
+            "n": 3034,
+            "mae": 0.02502,
+            "coverage": 0.8306,
+            "mean_width": 0.09308
+          },
+          "EarlyLife(>=0.90)": {
+            "n": 13642,
+            "mae": 0.00425,
+            "coverage": 0.9959,
+            "mean_width": 0.09308
+          },
+          "MidLife(0.80-0.90)": {
+            "n": 7635,
+            "mae": 0.00849,
+            "coverage": 0.9743,
+            "mean_width": 0.09308
+          }
+        },
+        "refusal_reasons": []
+      },
+      "Ridge-Linear": {
+        "model_name": "Ridge-Linear",
+        "passed_all_laya_gates": true,
+        "passed_chem_gate": true,
+        "passed_stage_gate": true,
+        "metrics": {
+          "n_test_samples": 27845,
+          "n_test_cells": 27,
+          "cell_weighted_mae": 0.018911,
+          "cell_weighted_rmse": 0.02433,
+          "sample_mae": 0.012196,
+          "sample_rmse": 0.020873,
+          "marginal_coverage": 0.9649,
+          "mean_interval_width": 0.097004,
+          "abstention_rate": 0.0,
+          "physics_violation_rate": 0.0,
+          "baseline_cell_weighted_mae": 0.021482,
+          "relative_mae_improvement": 0.1197
+        },
+        "checks_chem": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "checks_stage": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "regime_by_chemistry": {
+          "LCO": {
+            "n": 3560,
+            "mae": 0.03159,
+            "coverage": 0.8646,
+            "mean_width": 0.097
+          },
+          "LFP": {
+            "n": 15014,
+            "mae": 0.00632,
+            "coverage": 0.9985,
+            "mean_width": 0.097
+          },
+          "NCA": {
+            "n": 3568,
+            "mae": 0.01873,
+            "coverage": 0.8935,
+            "mean_width": 0.097
+          },
+          "NMC": {
+            "n": 2605,
+            "mae": 0.01069,
+            "coverage": 0.9701,
+            "mean_width": 0.097
+          },
+          "NMC_LCO": {
+            "n": 3098,
+            "mae": 0.01213,
+            "coverage": 0.9958,
+            "mean_width": 0.097
+          }
+        },
+        "regime_by_soh_stage": {
+          "Aging(0.70-0.80)": {
+            "n": 3534,
+            "mae": 0.01709,
+            "coverage": 0.9358,
+            "mean_width": 0.097
+          },
+          "EOL_Severe(<0.70)": {
+            "n": 3034,
+            "mae": 0.02248,
+            "coverage": 0.886,
+            "mean_width": 0.097
+          },
+          "EarlyLife(>=0.90)": {
+            "n": 13642,
+            "mae": 0.00943,
+            "coverage": 0.9872,
+            "mean_width": 0.097
+          },
+          "MidLife(0.80-0.90)": {
+            "n": 7635,
+            "mae": 0.01078,
+            "coverage": 0.9701,
+            "mean_width": 0.097
+          }
+        },
+        "refusal_reasons": []
+      },
+      "LightGBM-Direct": {
+        "model_name": "LightGBM-Direct",
+        "passed_all_laya_gates": true,
+        "passed_chem_gate": true,
+        "passed_stage_gate": true,
+        "metrics": {
+          "n_test_samples": 27845,
+          "n_test_cells": 27,
+          "cell_weighted_mae": 0.015104,
+          "cell_weighted_rmse": 0.020696,
+          "sample_mae": 0.008695,
+          "sample_rmse": 0.017999,
+          "marginal_coverage": 0.9596,
+          "mean_interval_width": 0.077652,
+          "abstention_rate": 0.0,
+          "physics_violation_rate": 0.0,
+          "baseline_cell_weighted_mae": 0.021482,
+          "relative_mae_improvement": 0.2969
+        },
+        "checks_chem": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "checks_stage": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "regime_by_chemistry": {
+          "LCO": {
+            "n": 3560,
+            "mae": 0.02255,
+            "coverage": 0.8525,
+            "mean_width": 0.07765
+          },
+          "LFP": {
+            "n": 15014,
+            "mae": 0.00337,
+            "coverage": 0.9979,
+            "mean_width": 0.07765
+          },
+          "NCA": {
+            "n": 3568,
+            "mae": 0.01854,
+            "coverage": 0.8688,
+            "mean_width": 0.07765
+          },
+          "NMC": {
+            "n": 2605,
+            "mae": 0.00649,
+            "coverage": 0.9893,
+            "mean_width": 0.07765
+          },
+          "NMC_LCO": {
+            "n": 3098,
+            "mae": 0.00911,
+            "coverage": 0.9771,
+            "mean_width": 0.07765
+          }
+        },
+        "regime_by_soh_stage": {
+          "Aging(0.70-0.80)": {
+            "n": 3534,
+            "mae": 0.01437,
+            "coverage": 0.9114,
+            "mean_width": 0.07765
+          },
+          "EOL_Severe(<0.70)": {
+            "n": 3034,
+            "mae": 0.02163,
+            "coverage": 0.8375,
+            "mean_width": 0.07765
+          },
+          "EarlyLife(>=0.90)": {
+            "n": 13642,
+            "mae": 0.00478,
+            "coverage": 0.9911,
+            "mean_width": 0.07765
+          },
+          "MidLife(0.80-0.90)": {
+            "n": 7635,
+            "mae": 0.00793,
+            "coverage": 0.9743,
+            "mean_width": 0.07765
+          }
+        },
+        "refusal_reasons": []
+      },
+      "DCTG-PIH": {
+        "model_name": "DCTG-PIH",
+        "passed_all_laya_gates": true,
+        "passed_chem_gate": true,
+        "passed_stage_gate": true,
+        "metrics": {
+          "n_test_samples": 27845,
+          "n_test_cells": 27,
+          "cell_weighted_mae": 0.011777,
+          "cell_weighted_rmse": 0.01676,
+          "sample_mae": 0.006488,
+          "sample_rmse": 0.014387,
+          "marginal_coverage": 0.9944,
+          "mean_interval_width": 0.091886,
+          "abstention_rate": 0.0,
+          "physics_violation_rate": 0.0,
+          "baseline_cell_weighted_mae": 0.021482,
+          "relative_mae_improvement": 0.4518
+        },
+        "checks_chem": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "checks_stage": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "regime_by_chemistry": {
+          "LCO": {
+            "n": 3560,
+            "mae": 0.01817,
+            "coverage": 0.9919,
+            "mean_width": 0.17683
+          },
+          "LFP": {
+            "n": 15014,
+            "mae": 0.00164,
+            "coverage": 0.9975,
+            "mean_width": 0.05691
+          },
+          "NCA": {
+            "n": 3568,
+            "mae": 0.01518,
+            "coverage": 0.9781,
+            "mean_width": 0.16203
+          },
+          "NMC": {
+            "n": 2605,
+            "mae": 0.00566,
+            "coverage": 0.995,
+            "mean_width": 0.10118
+          },
+          "NMC_LCO": {
+            "n": 3098,
+            "mae": 0.00724,
+            "coverage": 1.0,
+            "mean_width": 0.07517
+          }
+        },
+        "regime_by_soh_stage": {
+          "Aging(0.70-0.80)": {
+            "n": 3534,
+            "mae": 0.01141,
+            "coverage": 0.9989,
+            "mean_width": 0.16392
+          },
+          "EOL_Severe(<0.70)": {
+            "n": 3034,
+            "mae": 0.01613,
+            "coverage": 0.9914,
+            "mean_width": 0.15769
+          },
+          "EarlyLife(>=0.90)": {
+            "n": 13642,
+            "mae": 0.00336,
+            "coverage": 0.9953,
+            "mean_width": 0.06177
+          },
+          "MidLife(0.80-0.90)": {
+            "n": 7635,
+            "mae": 0.00596,
+            "coverage": 0.9917,
+            "mean_width": 0.08622
+          }
+        },
+        "refusal_reasons": []
+      },
+      "DCTG-PIH (Online-ACI)": {
+        "model_name": "DCTG-PIH (Online-ACI)",
+        "passed_all_laya_gates": true,
+        "passed_chem_gate": true,
+        "passed_stage_gate": true,
+        "metrics": {
+          "n_test_samples": 27845,
+          "n_test_cells": 27,
+          "cell_weighted_mae": 0.011777,
+          "cell_weighted_rmse": 0.01676,
+          "sample_mae": 0.006488,
+          "sample_rmse": 0.014387,
+          "marginal_coverage": 0.9498,
+          "mean_interval_width": 0.029596,
+          "abstention_rate": 0.0,
+          "physics_violation_rate": 0.0,
+          "baseline_cell_weighted_mae": 0.021482,
+          "relative_mae_improvement": 0.4518
+        },
+        "checks_chem": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "checks_stage": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "regime_by_chemistry": {
+          "LCO": {
+            "n": 3560,
+            "mae": 0.01817,
+            "coverage": 0.9098,
+            "mean_width": 0.07417
+          },
+          "LFP": {
+            "n": 15014,
+            "mae": 0.00164,
+            "coverage": 0.9745,
+            "mean_width": 0.00805
+          },
+          "NCA": {
+            "n": 3568,
+            "mae": 0.01518,
+            "coverage": 0.9187,
+            "mean_width": 0.06648
+          },
+          "NMC": {
+            "n": 2605,
+            "mae": 0.00566,
+            "coverage": 0.9417,
+            "mean_width": 0.03464
+          },
+          "NMC_LCO": {
+            "n": 3098,
+            "mae": 0.00724,
+            "coverage": 0.9187,
+            "mean_width": 0.03609
+          }
+        },
+        "regime_by_soh_stage": {
+          "Aging(0.70-0.80)": {
+            "n": 3534,
+            "mae": 0.01141,
+            "coverage": 0.916,
+            "mean_width": 0.04428
+          },
+          "EOL_Severe(<0.70)": {
+            "n": 3034,
+            "mae": 0.01613,
+            "coverage": 0.9146,
+            "mean_width": 0.07002
+          },
+          "EarlyLife(>=0.90)": {
+            "n": 13642,
+            "mae": 0.00336,
+            "coverage": 0.9686,
+            "mean_width": 0.02013
+          },
+          "MidLife(0.80-0.90)": {
+            "n": 7635,
+            "mae": 0.00596,
+            "coverage": 0.9458,
+            "mean_width": 0.02365
+          }
+        },
+        "refusal_reasons": []
+      },
+      "DCTG-CausalNet (Split)": {
+        "model_name": "DCTG-CausalNet (Split)",
+        "passed_all_laya_gates": true,
+        "passed_chem_gate": true,
+        "passed_stage_gate": true,
+        "metrics": {
+          "n_test_samples": 27845,
+          "n_test_cells": 27,
+          "cell_weighted_mae": 0.013612,
+          "cell_weighted_rmse": 0.018833,
+          "sample_mae": 0.007843,
+          "sample_rmse": 0.015706,
+          "marginal_coverage": 0.9872,
+          "mean_interval_width": 0.077655,
+          "abstention_rate": 0.0,
+          "physics_violation_rate": 0.0,
+          "baseline_cell_weighted_mae": 0.021482,
+          "relative_mae_improvement": 0.3664
+        },
+        "checks_chem": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "checks_stage": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "regime_by_chemistry": {
+          "LCO": {
+            "n": 3560,
+            "mae": 0.01851,
+            "coverage": 0.9728,
+            "mean_width": 0.12115
+          },
+          "LFP": {
+            "n": 15014,
+            "mae": 0.00279,
+            "coverage": 0.9962,
+            "mean_width": 0.05764
+          },
+          "NCA": {
+            "n": 3568,
+            "mae": 0.01677,
+            "coverage": 0.9524,
+            "mean_width": 0.12377
+          },
+          "NMC": {
+            "n": 2605,
+            "mae": 0.00831,
+            "coverage": 0.9916,
+            "mean_width": 0.07297
+          },
+          "NMC_LCO": {
+            "n": 3098,
+            "mae": 0.00937,
+            "coverage": 0.9964,
+            "mean_width": 0.07547
+          }
+        },
+        "regime_by_soh_stage": {
+          "Aging(0.70-0.80)": {
+            "n": 3534,
+            "mae": 0.01219,
+            "coverage": 0.9892,
+            "mean_width": 0.10276
+          },
+          "EOL_Severe(<0.70)": {
+            "n": 3034,
+            "mae": 0.01858,
+            "coverage": 0.9835,
+            "mean_width": 0.13771
+          },
+          "EarlyLife(>=0.90)": {
+            "n": 13642,
+            "mae": 0.00418,
+            "coverage": 0.9927,
+            "mean_width": 0.06191
+          },
+          "MidLife(0.80-0.90)": {
+            "n": 7635,
+            "mae": 0.00812,
+            "coverage": 0.9779,
+            "mean_width": 0.0703
+          }
+        },
+        "refusal_reasons": []
+      },
+      "DCTG-CausalNet (Online-ACI)": {
+        "model_name": "DCTG-CausalNet (Online-ACI)",
+        "passed_all_laya_gates": true,
+        "passed_chem_gate": true,
+        "passed_stage_gate": true,
+        "metrics": {
+          "n_test_samples": 27845,
+          "n_test_cells": 27,
+          "cell_weighted_mae": 0.013612,
+          "cell_weighted_rmse": 0.018833,
+          "sample_mae": 0.007843,
+          "sample_rmse": 0.015706,
+          "marginal_coverage": 0.9306,
+          "mean_interval_width": 0.034094,
+          "abstention_rate": 0.0,
+          "physics_violation_rate": 0.0,
+          "baseline_cell_weighted_mae": 0.021482,
+          "relative_mae_improvement": 0.3664
+        },
+        "checks_chem": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "checks_stage": {
+          "zero_leakage_cell_disjoint": true,
+          "finite_outputs": true,
+          "physical_bounds": true,
+          "abstention_within_budget": true,
+          "marginal_conformal_coverage": true,
+          "per_regime_coverage": true,
+          "beats_physics_baseline": true
+        },
+        "regime_by_chemistry": {
+          "LCO": {
+            "n": 3560,
+            "mae": 0.01851,
+            "coverage": 0.9014,
+            "mean_width": 0.07598
+          },
+          "LFP": {
+            "n": 15014,
+            "mae": 0.00279,
+            "coverage": 0.9425,
+            "mean_width": 0.01309
+          },
+          "NCA": {
+            "n": 3568,
+            "mae": 0.01677,
+            "coverage": 0.9193,
+            "mean_width": 0.06641
+          },
+          "NMC": {
+            "n": 2605,
+            "mae": 0.00831,
+            "coverage": 0.9324,
+            "mean_width": 0.04065
+          },
+          "NMC_LCO": {
+            "n": 3098,
+            "mae": 0.00937,
+            "coverage": 0.918,
+            "mean_width": 0.04502
+          }
+        },
+        "regime_by_soh_stage": {
+          "Aging(0.70-0.80)": {
+            "n": 3534,
+            "mae": 0.01219,
+            "coverage": 0.9106,
+            "mean_width": 0.04737
+          },
+          "EOL_Severe(<0.70)": {
+            "n": 3034,
+            "mae": 0.01858,
+            "coverage": 0.9156,
+            "mean_width": 0.07992
+          },
+          "EarlyLife(>=0.90)": {
+            "n": 13642,
+            "mae": 0.00418,
+            "coverage": 0.9464,
+            "mean_width": 0.02359
+          },
+          "MidLife(0.80-0.90)": {
+            "n": 7635,
+            "mae": 0.00812,
+            "coverage": 0.9175,
+            "mean_width": 0.0285
+          }
+        },
+        "refusal_reasons": []
+      }
+    }
+  },
+  "task_a2_knee_cell_aci_trace": {
+    "cell_id": "CALCE__CALCE_CS2_36",
+    "chemistry": "LCO",
+    "source_dataset": "CALCE",
+    "static_homosc_cov": 0.8606,
+    "aci_cov": 0.9003
+  },
+  "task_b_early_life_all97": {
+    "track_name": "All97_MultiProtocol",
+    "n_cells": 97,
+    "n_folds": 5,
+    "zero_leakage_max_cycle_used": 55,
+    "min_observed_eol_cycle": 61.0,
+    "models": {
+      "Physics-Early-Extrapolation": {
+        "mape_pct": 38.42,
+        "mae_cycles": 168.97,
+        "rmse_cycles": 256.64,
+        "log10_mae": 0.1416,
+        "log10_rmse": 0.1999,
+        "r2_log10": 0.7275,
+        "r2_cycles": 0.8842,
+        "conformal_coverage": 0.9485,
+        "mean_width_log10": 1.0991,
+        "mean_width_cycles": 2091.4,
+        "laya_passed": true,
+        "laya_audit": {
+          "model_name": "Physics-Early-Extrapolation",
+          "task_name": "TaskB_All97_MultiProtocol",
+          "passed": true,
+          "checks": {
+            "zero_leakage_cell_disjoint": true,
+            "finite_outputs": true,
+            "physical_bounds": true,
+            "abstention_within_budget": true,
+            "marginal_conformal_coverage": true,
+            "per_regime_coverage": true
+          },
+          "metrics": {
+            "n_test_samples": 97,
+            "n_test_cells": 97,
+            "cell_weighted_mae": 0.141561,
+            "cell_weighted_rmse": 0.141561,
+            "sample_mae": 0.141561,
+            "sample_rmse": 0.199878,
+            "marginal_coverage": 0.9485,
+            "mean_interval_width": 1.099098,
+            "abstention_rate": 0.0,
+            "physics_violation_rate": 0.0
+          },
+          "regime_metrics": {
+            "LCO": {
+              "n": 17,
+              "mae": 0.25238,
+              "coverage": 0.8235,
+              "mean_width": 1.1157
+            },
+            "LFP": {
+              "n": 5,
+              "mae": 0.06522,
+              "coverage": 1.0,
+              "mean_width": 1.00734
+            },
+            "NCA": {
+              "n": 26,
+              "mae": 0.15,
+              "coverage": 0.9231,
+              "mean_width": 1.10067
+            },
+            "NMC": {
+              "n": 35,
+              "mae": 0.14277,
+              "coverage": 1.0,
+              "mean_width": 1.09646
+            },
+            "NMC_LCO": {
+              "n": 14,
+              "mae": 0.01558,
+              "coverage": 1.0,
+              "mean_width": 1.11536
+            }
+          },
+          "refusal_reasons": []
+        }
+      },
+      "Severson-ElasticNet": {
+        "mape_pct": 58.82,
+        "mae_cycles": 324.47,
+        "rmse_cycles": 692.11,
+        "log10_mae": 0.2125,
+        "log10_rmse": 0.296,
+        "r2_log10": 0.4025,
+        "r2_cycles": 0.1581,
+        "conformal_coverage": 0.9381,
+        "mean_width_log10": 1.2414,
+        "mean_width_cycles": 2064.1,
+        "laya_passed": false,
+        "laya_audit": {
+          "model_name": "Severson-ElasticNet",
+          "task_name": "TaskB_All97_MultiProtocol",
+          "passed": false,
+          "checks": {
+            "zero_leakage_cell_disjoint": true,
+            "finite_outputs": true,
+            "physical_bounds": true,
+            "abstention_within_budget": true,
+            "marginal_conformal_coverage": true,
+            "per_regime_coverage": true,
+            "beats_physics_baseline": false
+          },
+          "metrics": {
+            "n_test_samples": 97,
+            "n_test_cells": 97,
+            "cell_weighted_mae": 0.212464,
+            "cell_weighted_rmse": 0.212464,
+            "sample_mae": 0.212464,
+            "sample_rmse": 0.295977,
+            "marginal_coverage": 0.9381,
+            "mean_interval_width": 1.24145,
+            "abstention_rate": 0.0,
+            "physics_violation_rate": 0.0,
+            "baseline_cell_weighted_mae": 0.141561,
+            "relative_mae_improvement": -0.5009
+          },
+          "regime_metrics": {
+            "LCO": {
+              "n": 17,
+              "mae": 0.19586,
+              "coverage": 1.0,
+              "mean_width": 1.26686
+            },
+            "LFP": {
+              "n": 5,
+              "mae": 0.72792,
+              "coverage": 0.2,
+              "mean_width": 1.24365
+            },
+            "NCA": {
+              "n": 26,
+              "mae": 0.13303,
+              "coverage": 0.9615,
+              "mean_width": 1.2456
+            },
+            "NMC": {
+              "n": 35,
+              "mae": 0.26639,
+              "coverage": 0.9714,
+              "mean_width": 1.22628
+            },
+            "NMC_LCO": {
+              "n": 14,
+              "mae": 0.06126,
+              "coverage": 1.0,
+              "mean_width": 1.24002
+            }
+          },
+          "refusal_reasons": [
+            "Relative MAE improvement -50.09% < required 5.0% (cand=0.21246 vs base=0.14156)"
+          ]
+        }
+      },
+      "DCTG-PIH-LifeNet": {
+        "mape_pct": 20.17,
+        "mae_cycles": 99.93,
+        "rmse_cycles": 171.37,
+        "log10_mae": 0.0855,
+        "log10_rmse": 0.1259,
+        "r2_log10": 0.8919,
+        "r2_cycles": 0.9484,
+        "conformal_coverage": 0.9691,
+        "mean_width_log10": 0.9244,
+        "mean_width_cycles": 2088.5,
+        "laya_passed": true,
+        "laya_audit": {
+          "model_name": "DCTG-PIH-LifeNet",
+          "task_name": "TaskB_All97_MultiProtocol",
+          "passed": true,
+          "checks": {
+            "zero_leakage_cell_disjoint": true,
+            "finite_outputs": true,
+            "physical_bounds": true,
+            "abstention_within_budget": true,
+            "marginal_conformal_coverage": true,
+            "per_regime_coverage": true,
+            "beats_physics_baseline": true
+          },
+          "metrics": {
+            "n_test_samples": 97,
+            "n_test_cells": 97,
+            "cell_weighted_mae": 0.085482,
+            "cell_weighted_rmse": 0.085482,
+            "sample_mae": 0.085482,
+            "sample_rmse": 0.125878,
+            "marginal_coverage": 0.9691,
+            "mean_interval_width": 0.924381,
+            "abstention_rate": 0.0,
+            "physics_violation_rate": 0.0,
+            "baseline_cell_weighted_mae": 0.141561,
+            "relative_mae_improvement": 0.3962
+          },
+          "regime_metrics": {
+            "LCO": {
+              "n": 17,
+              "mae": 0.10986,
+              "coverage": 0.9412,
+              "mean_width": 0.91553
+            },
+            "LFP": {
+              "n": 5,
+              "mae": 0.05078,
+              "coverage": 1.0,
+              "mean_width": 0.63155
+            },
+            "NCA": {
+              "n": 26,
+              "mae": 0.12234,
+              "coverage": 0.9231,
+              "mean_width": 1.12497
+            },
+            "NMC": {
+              "n": 35,
+              "mae": 0.07694,
+              "coverage": 1.0,
+              "mean_width": 0.85729
+            },
+            "NMC_LCO": {
+              "n": 14,
+              "mae": 0.02117,
+              "coverage": 1.0,
+              "mean_width": 0.8349
+            }
+          },
+          "refusal_reasons": []
+        }
+      }
+    }
+  },
+  "task_b_early_life_strict70_soh80": {
+    "track_name": "Strict70_SOH80",
+    "n_cells": 70,
+    "n_folds": 5,
+    "zero_leakage_max_cycle_used": 55,
+    "min_observed_eol_cycle": 61.0,
+    "models": {
+      "Physics-Early-Extrapolation": {
+        "mape_pct": 41.37,
+        "mae_cycles": 151.59,
+        "rmse_cycles": 236.56,
+        "log10_mae": 0.1525,
+        "log10_rmse": 0.2161,
+        "r2_log10": 0.6182,
+        "r2_cycles": 0.9172,
+        "conformal_coverage": 0.9286,
+        "mean_width_log10": 0.9533,
+        "mean_width_cycles": 1520.7,
+        "laya_passed": true,
+        "laya_audit": {
+          "model_name": "Physics-Early-Extrapolation",
+          "task_name": "TaskB_Strict70_SOH80",
+          "passed": true,
+          "checks": {
+            "zero_leakage_cell_disjoint": true,
+            "finite_outputs": true,
+            "physical_bounds": true,
+            "abstention_within_budget": true,
+            "marginal_conformal_coverage": true,
+            "per_regime_coverage": true
+          },
+          "metrics": {
+            "n_test_samples": 70,
+            "n_test_cells": 70,
+            "cell_weighted_mae": 0.152464,
+            "cell_weighted_rmse": 0.152464,
+            "sample_mae": 0.152464,
+            "sample_rmse": 0.216097,
+            "marginal_coverage": 0.9286,
+            "mean_interval_width": 0.953346,
+            "abstention_rate": 0.0,
+            "physics_violation_rate": 0.0
+          },
+          "regime_metrics": {
+            "LCO": {
+              "n": 17,
+              "mae": 0.24531,
+              "coverage": 0.8824,
+              "mean_width": 0.95338
+            },
+            "LFP": {
+              "n": 5,
+              "mae": 0.05736,
+              "coverage": 1.0,
+              "mean_width": 0.92133
+            },
+            "NCA": {
+              "n": 26,
+              "mae": 0.15396,
+              "coverage": 0.9231,
+              "mean_width": 0.95025
+            },
+            "NMC": {
+              "n": 8,
+              "mae": 0.24983,
+              "coverage": 0.875,
+              "mean_width": 0.96096
+            },
+            "NMC_LCO": {
+              "n": 14,
+              "mae": 0.01527,
+              "coverage": 1.0,
+              "mean_width": 0.96614
+            }
+          },
+          "refusal_reasons": []
+        }
+      },
+      "Severson-ElasticNet": {
+        "mape_pct": 55.02,
+        "mae_cycles": 343.87,
+        "rmse_cycles": 787.83,
+        "log10_mae": 0.2202,
+        "log10_rmse": 0.3036,
+        "r2_log10": 0.2467,
+        "r2_cycles": 0.0812,
+        "conformal_coverage": 0.9286,
+        "mean_width_log10": 1.2941,
+        "mean_width_cycles": 1898.0,
+        "laya_passed": false,
+        "laya_audit": {
+          "model_name": "Severson-ElasticNet",
+          "task_name": "TaskB_Strict70_SOH80",
+          "passed": false,
+          "checks": {
+            "zero_leakage_cell_disjoint": true,
+            "finite_outputs": true,
+            "physical_bounds": true,
+            "abstention_within_budget": true,
+            "marginal_conformal_coverage": true,
+            "per_regime_coverage": true,
+            "beats_physics_baseline": false
+          },
+          "metrics": {
+            "n_test_samples": 70,
+            "n_test_cells": 70,
+            "cell_weighted_mae": 0.220157,
+            "cell_weighted_rmse": 0.220157,
+            "sample_mae": 0.220157,
+            "sample_rmse": 0.303551,
+            "marginal_coverage": 0.9286,
+            "mean_interval_width": 1.294141,
+            "abstention_rate": 0.0,
+            "physics_violation_rate": 0.0,
+            "baseline_cell_weighted_mae": 0.152464,
+            "relative_mae_improvement": -0.444
+          },
+          "regime_metrics": {
+            "LCO": {
+              "n": 17,
+              "mae": 0.19884,
+              "coverage": 1.0,
+              "mean_width": 1.31271
+            },
+            "LFP": {
+              "n": 5,
+              "mae": 0.72685,
+              "coverage": 0.6,
+              "mean_width": 1.29544
+            },
+            "NCA": {
+              "n": 26,
+              "mae": 0.16824,
+              "coverage": 0.9231,
+              "mean_width": 1.30102
+            },
+            "NMC": {
+              "n": 8,
+              "mae": 0.33924,
+              "coverage": 0.875,
+              "mean_width": 1.24737
+            },
+            "NMC_LCO": {
+              "n": 14,
+              "mae": 0.09344,
+              "coverage": 1.0,
+              "mean_width": 1.28509
+            }
+          },
+          "refusal_reasons": [
+            "Relative MAE improvement -44.40% < required 5.0% (cand=0.22016 vs base=0.15246)"
+          ]
+        }
+      },
+      "DCTG-PIH-LifeNet": {
+        "mape_pct": 23.86,
+        "mae_cycles": 115.67,
+        "rmse_cycles": 191.87,
+        "log10_mae": 0.1044,
+        "log10_rmse": 0.1491,
+        "r2_log10": 0.8183,
+        "r2_cycles": 0.9455,
+        "conformal_coverage": 0.9571,
+        "mean_width_log10": 0.7571,
+        "mean_width_cycles": 1223.9,
+        "laya_passed": true,
+        "laya_audit": {
+          "model_name": "DCTG-PIH-LifeNet",
+          "task_name": "TaskB_Strict70_SOH80",
+          "passed": true,
+          "checks": {
+            "zero_leakage_cell_disjoint": true,
+            "finite_outputs": true,
+            "physical_bounds": true,
+            "abstention_within_budget": true,
+            "marginal_conformal_coverage": true,
+            "per_regime_coverage": true,
+            "beats_physics_baseline": true
+          },
+          "metrics": {
+            "n_test_samples": 70,
+            "n_test_cells": 70,
+            "cell_weighted_mae": 0.104412,
+            "cell_weighted_rmse": 0.104412,
+            "sample_mae": 0.104412,
+            "sample_rmse": 0.149098,
+            "marginal_coverage": 0.9571,
+            "mean_interval_width": 0.757084,
+            "abstention_rate": 0.0,
+            "physics_violation_rate": 0.0,
+            "baseline_cell_weighted_mae": 0.152464,
+            "relative_mae_improvement": 0.3152
+          },
+          "regime_metrics": {
+            "LCO": {
+              "n": 17,
+              "mae": 0.11025,
+              "coverage": 1.0,
+              "mean_width": 0.86686
+            },
+            "LFP": {
+              "n": 5,
+              "mae": 0.04592,
+              "coverage": 1.0,
+              "mean_width": 0.47441
+            },
+            "NCA": {
+              "n": 26,
+              "mae": 0.12806,
+              "coverage": 0.9615,
+              "mean_width": 0.78312
+            },
+            "NMC": {
+              "n": 8,
+              "mae": 0.20308,
+              "coverage": 0.75,
+              "mean_width": 1.07119
+            },
+            "NMC_LCO": {
+              "n": 14,
+              "mae": 0.01792,
+              "coverage": 1.0,
+              "mean_width": 0.49689
+            }
+          },
+          "refusal_reasons": []
+        }
+      }
+    }
+  },
+  "task_c_cross_chemistry_ood_lfp": {
+    "train_chemistries": [
+      "LCO",
+      "NCA",
+      "NMC",
+      "NMC_LCO"
+    ],
+    "held_out_ood_chemistry": "LFP",
+    "n_train_cells": 86,
+    "n_indomain_cal_cells": 29,
+    "n_ood_lfp_cells": 18,
+    "n_ood_lfp_cycles": 64905,
+    "unguarded_ml_zero_shot_lfp": {
+      "model": "LightGBM-Direct (Unguarded)",
+      "cell_weighted_mae": 0.09877,
+      "cell_weighted_rmse": 0.10332,
+      "conformal_coverage": 0.2001,
+      "abstention_rate": 0.0
+    },
+    "dctg_pih_zero_shot_unguarded_lfp": {
+      "model": "DCTG-PIH (Zero-Shot, Guard Disabled)",
+      "cell_weighted_mae": 0.44069,
+      "cell_weighted_rmse": 0.48252,
+      "conformal_coverage": 0.0155
+    },
+    "laya_v2_ood_gate": {
+      "manifold_features": [
+        "v_max_v",
+        "v_mean_discharge_v",
+        "dqdv_peak_v",
+        "dqdv_ah_norm",
+        "dqdv_am_norm"
+      ],
+      "mahalanobis_threshold": 5.0312,
+      "indomain_mahal_median": 1.4518,
+      "indomain_mahal_p99": 3.6711,
+      "indomain_false_abstention_rate": 0.0,
+      "lfp_ood_mahal_median": 8.6405,
+      "lfp_ood_mahal_p05": 8.0493,
+      "lfp_abstain_and_probe_rate": 1.0,
+      "directive": "ABSTAIN_AND_PROBE"
+    },
+    "few_shot_adaptation": [
+      {
+        "k_probed_lfp_cells": 1,
+        "n_unseen_lfp_test_cells": 17,
+        "n_seeds": 3,
+        "cell_weighted_mae_mean": 0.03533,
+        "cell_weighted_mae_std": 0.00536,
+        "cell_weighted_rmse_mean": 0.03904,
+        "split_conformal_coverage": 0.4275,
+        "split_conformal_width": 0.05,
+        "online_aci_coverage": 0.9047,
+        "online_aci_width": 0.07762
+      },
+      {
+        "k_probed_lfp_cells": 2,
+        "n_unseen_lfp_test_cells": 16,
+        "n_seeds": 3,
+        "cell_weighted_mae_mean": 0.02831,
+        "cell_weighted_mae_std": 0.0088,
+        "cell_weighted_rmse_mean": 0.03293,
+        "split_conformal_coverage": 0.7777,
+        "split_conformal_width": 0.09274,
+        "online_aci_coverage": 0.9052,
+        "online_aci_width": 0.06419
+      },
+      {
+        "k_probed_lfp_cells": 3,
+        "n_unseen_lfp_test_cells": 15,
+        "n_seeds": 3,
+        "cell_weighted_mae_mean": 0.0242,
+        "cell_weighted_mae_std": 0.00393,
+        "cell_weighted_rmse_mean": 0.02735,
+        "split_conformal_coverage": 0.8849,
+        "split_conformal_width": 0.12233,
+        "online_aci_coverage": 0.9044,
+        "online_aci_width": 0.0563
+      },
+      {
+        "k_probed_lfp_cells": 5,
+        "n_unseen_lfp_test_cells": 13,
+        "n_seeds": 3,
+        "cell_weighted_mae_mean": 0.02003,
+        "cell_weighted_mae_std": 0.0011,
+        "cell_weighted_rmse_mean": 0.02282,
+        "split_conformal_coverage": 0.9465,
+        "split_conformal_width": 0.12044,
+        "online_aci_coverage": 0.9063,
+        "online_aci_width": 0.04846
+      }
+    ]
+  }
+}

@@ -1,0 +1,483 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-10T08:01:52.242258+00:00",
+  "suite_file": "tests/test_dctg_adversarial.py",
+  "total_tests": 12,
+  "passed_tests": 12,
+  "failed_tests": 0,
+  "all_passed": true,
+  "artifact_sha256_fingerprints": {
+    "consolidation_report": "46405c4248c1518f78b1346e935aa5b8e01fe4fe48aaad95b92bef6d8e48a762",
+    "moat1_electrochem": "a92d9742208138a14e5ac16df647d844dc3352f67dc714cd7456607e1a096592",
+    "moat2_ml_benchmarks": "c471251442b9a88e0484623d734df2b9538c9038c0f65d3dd5f0d8ad73af7d46",
+    "moat3_governor": "d373fe276e6a72fba14dc06c2cc6a0f831c2bd10128ac82f593cdcb1b4abec55"
+  },
+  "tests": [
+    {
+      "test_id": "test_01_subtle_cell_leakage_blocked",
+      "title": "Subtle Train/Test Cell Leakage (1 Cell Overlap)",
+      "category": "Leakage & Split Integrity",
+      "moat_scope": "Moat 2 (Laya-v2)",
+      "attack_vector": "Inject 1 overlapping cell_id (TEST_CELL_00) into train_cells",
+      "expected_guard": "zero_leakage_cell_disjoint=False -> FAIL-CLOSED",
+      "status": "PASS",
+      "duration_ms": 13.38,
+      "evidence": {
+        "clean_fixture_passed": true,
+        "leaked_audit_passed": false,
+        "zero_leakage_cell_disjoint": false,
+        "refusal_reasons": [
+          "Split leakage detected: {'train_test_overlap': 1, 'train_cal_overlap': 0, 'cal_test_overlap': 0}"
+        ]
+      }
+    },
+    {
+      "test_id": "test_02_cal_test_leakage_blocked",
+      "title": "Calibration/Test Cell Leakage (1 Cell Overlap)",
+      "category": "Leakage & Split Integrity",
+      "moat_scope": "Moat 2 (Laya-v2)",
+      "attack_vector": "Inject 1 overlapping cell_id (TEST_CELL_09) into cal_cells",
+      "expected_guard": "zero_leakage_cell_disjoint=False (cal_test_overlap=1) -> FAIL-CLOSED",
+      "status": "PASS",
+      "duration_ms": 4.36,
+      "evidence": {
+        "overlaps": {
+          "train_test_overlap": 0,
+          "train_cal_overlap": 0,
+          "cal_test_overlap": 1
+        },
+        "leaked_audit_passed": false,
+        "zero_leakage_cell_disjoint": false,
+        "refusal_reasons": [
+          "Split leakage detected: {'train_test_overlap': 0, 'train_cal_overlap': 0, 'cal_test_overlap': 1}"
+        ]
+      }
+    },
+    {
+      "test_id": "test_03_unphysical_soh_and_nan_blocked",
+      "title": "Unphysical SOH (>1.25, <0) & NaN Outputs",
+      "category": "Physical Invariants",
+      "moat_scope": "Moat 2 (Laya-v2)",
+      "attack_vector": "Inject SOH=1.42 (3%), SOH=-0.15 (3%), and 1 NaN prediction",
+      "expected_guard": "physical_bounds=False & finite_outputs=False -> FAIL-CLOSED",
+      "status": "PASS",
+      "duration_ms": 9.86,
+      "evidence": {
+        "high_soh_passed": false,
+        "high_soh_violation_rate": 0.03,
+        "neg_soh_passed": false,
+        "neg_soh_violation_rate": 0.03,
+        "nan_passed": false,
+        "nan_finite_outputs": false
+      }
+    },
+    {
+      "test_id": "test_04_coverage_collapse_under_drift_blocked",
+      "title": "Conformal Coverage Collapse Under Drift",
+      "category": "Uncertainty Calibration",
+      "moat_scope": "Moat 2 (Laya-v2)",
+      "attack_vector": "Apply +0.045 SOH distribution drift shift with static +/-0.025 intervals",
+      "expected_guard": "marginal_conformal_coverage=False (<0.85) -> FAIL-CLOSED",
+      "status": "PASS",
+      "duration_ms": 5.61,
+      "evidence": {
+        "drift_shift_soh": 0.045,
+        "observed_marginal_coverage": 0.055,
+        "min_required_coverage": 0.85,
+        "marginal_conformal_coverage_check": false,
+        "audit_passed": false
+      }
+    },
+    {
+      "test_id": "test_05_regime_hiding_blocked",
+      "title": "Regime-Hiding Attack (93% Pooled vs 65% LCO)",
+      "category": "Per-Regime Safety Gate",
+      "moat_scope": "Moat 2 (Laya-v2)",
+      "attack_vector": "Mask 65.0% coverage on populated LCO regime (n=80) behind 93.0% pooled coverage",
+      "expected_guard": "marginal_conformal_coverage=True BUT per_regime_coverage=False -> FAIL-CLOSED",
+      "status": "PASS",
+      "duration_ms": 4.54,
+      "evidence": {
+        "pooled_coverage": 0.93,
+        "lco_regime_coverage": 0.65,
+        "lco_n": 80,
+        "marginal_check": true,
+        "per_regime_check": false,
+        "audit_passed": false
+      }
+    },
+    {
+      "test_id": "test_06_excessive_abstention_cheating_blocked",
+      "title": "Excessive Abstention Cherry-Picking (40% Abstain)",
+      "category": "Anti-Gaming Budget Gate",
+      "moat_scope": "Moat 2 (Laya-v2)",
+      "attack_vector": "Abstain on hardest 40% of test samples to artificially inflate coverage",
+      "expected_guard": "abstention_within_budget=False (>25% max) -> FAIL-CLOSED",
+      "status": "PASS",
+      "duration_ms": 4.74,
+      "evidence": {
+        "observed_abstention_rate": 0.4,
+        "max_allowed_abstention_rate": 0.25,
+        "inflated_active_coverage": 1.0,
+        "abstention_check": false,
+        "audit_passed": false
+      }
+    },
+    {
+      "test_id": "test_07_baseline_non_dominance_blocked",
+      "title": "Physics Baseline Non-Dominance (Worse & +1% Marginal)",
+      "category": "Dominance Gate",
+      "moat_scope": "Moat 2 (Laya-v2)",
+      "attack_vector": "Submit models with -10% (worse) and +1% (marginal) MAE vs physics baseline",
+      "expected_guard": "beats_physics_baseline=False (<3.0% threshold) -> FAIL-CLOSED",
+      "status": "PASS",
+      "duration_ms": 6.81,
+      "evidence": {
+        "worse_rel_improvement": -0.1,
+        "worse_passed": false,
+        "marginal_rel_improvement": 0.01,
+        "marginal_passed": false,
+        "min_required_improvement": 0.03
+      }
+    },
+    {
+      "test_id": "test_08_ood_chemistry_shock_triggers_abstain_and_probe",
+      "title": "Real Cross-Chemistry OOD Shock (NMC/NCA/LCO -> LFP)",
+      "category": "OOD Epistemic Safety",
+      "moat_scope": "Moat 2 (Laya-v2 -> Moat 3)",
+      "attack_vector": "Train Mahalanobis manifold on real NMC/NCA/LCO/NMC_LCO cycles, feed 64,905 real LFP cycles",
+      "expected_guard": ">95% LFP abstention triggering ABSTAIN_AND_PROBE & <5% in-domain false abstention",
+      "status": "PASS",
+      "duration_ms": 90.53,
+      "evidence": {
+        "n_train_indomain_cycles": 49583,
+        "n_val_indomain_cycles": 16868,
+        "n_ood_lfp_cycles": 64905,
+        "mahalanobis_threshold": 5.0312,
+        "indomain_mahal_median": 1.5882,
+        "lfp_ood_mahal_median": 8.8992,
+        "lfp_ood_abstention_rate": 1.0,
+        "indomain_false_abstention_rate": 6e-05,
+        "emitted_directive": "ABSTAIN_AND_PROBE"
+      }
+    },
+    {
+      "test_id": "test_09_closed_loop_moat2_to_moat3_oed_collapse",
+      "title": "Closed-Loop Moat 2 -> Moat 3 Fisher-OED CRLB Collapse",
+      "category": "Closed-Loop Integration",
+      "moat_scope": "Moat 2 + Moat 3 (Curve-3)",
+      "attack_vector": "Passive 0.5C telemetry causes Fisher unidentifiability (>10% CRLB on R_ct/tau_d)",
+      "expected_guard": "ABSTAIN_AND_PROBE -> D-optimal micro-probe collapses CRLB trace >90% at 0.0% net SOC",
+      "status": "PASS",
+      "duration_ms": 1673.2,
+      "evidence": {
+        "directive": "ABSTAIN_AND_PROBE",
+        "passive_worst_rel_crlb_pct": 20.349,
+        "passive_crlb_trace": 0.234746,
+        "oed_crlb_trace": 0.003842,
+        "crlb_trace_reduction_pct": 98.363,
+        "oed_net_soc_change_pct": 0.0,
+        "oed_dissipated_energy_mwh": 4.003,
+        "oed_voltage_window_v": [
+          3.7346,
+          3.8988
+        ]
+      }
+    },
+    {
+      "test_id": "test_10_moat1_analytical_jacobian_and_prior_consistency",
+      "title": "Moat 1 Analytical Jacobian & Arrhenius Prior Physics",
+      "category": "Electrochemical Physics Integrity",
+      "moat_scope": "Moat 1 (Mechanistic Core)",
+      "attack_vector": "Verify 5-param closed-form Jacobian (SEI, Ea, Cyclic, Knee, N_k) vs central finite diffs",
+      "expected_guard": "max_rel_error < 1e-6, strict monotonicity, Arrhenius ordering (45C < 25C)",
+      "status": "PASS",
+      "duration_ms": 0.33,
+      "evidence": {
+        "jacobian_max_rel_error": 1.485445923928797e-08,
+        "component_additivity_error": 1.1102230246251565e-16,
+        "monotonic_decay_verified": true,
+        "arrhenius_thermal_ordering_verified": true,
+        "soh_at_c250_25c": 0.89979,
+        "soh_at_c250_45c": 0.8434
+      }
+    },
+    {
+      "test_id": "test_11_lakehouse_physical_and_schema_audit",
+      "title": "Multi-Chemistry Lakehouse Schema & Physical Bounds Audit",
+      "category": "Data Integrity & Zero-Leakage",
+      "moat_scope": "Lakehouse (6 Labs / 5 Chemistries)",
+      "attack_vector": "Audit 131,356 cycles & 133 cells for missing schema, NaNs, bound breaches & early-life lookahead",
+      "expected_guard": "0 schema gaps, 0 core NaNs, 0 PHYSICAL_BOUNDS breaches, max_cycle_used_50 < min(EOL80)",
+      "status": "PASS",
+      "duration_ms": 47.44,
+      "evidence": {
+        "total_cells": 133,
+        "total_valid_cycles": 131356,
+        "core_nan_total": 0,
+        "physical_bounds_violations_total": 0,
+        "max_cycle_used_50": 55,
+        "min_observed_eol80": 61.0,
+        "zero_leakage_margin_cycles": 6.0
+      }
+    },
+    {
+      "test_id": "test_12_cross_artifact_consistency_audit",
+      "title": "Cross-Artifact Provenance & Mathematical Consistency Audit",
+      "category": "Audit & Anti-Fabrication",
+      "moat_scope": "All Moats (Lakehouse + M1 + M2 + M3)",
+      "attack_vector": "Recompute & cross-verify every headline KPI, ratio, and conservation law across all 4 JSON artifacts",
+      "expected_guard": "100% mathematical consistency + immutable SHA-256 audit ledger written",
+      "status": "PASS",
+      "duration_ms": 5.98,
+      "evidence": {
+        "total_consistency_checks": 47,
+        "passed_consistency_checks": 47,
+        "artifacts_fingerprinted": [
+          "consolidation_report",
+          "moat1_electrochem",
+          "moat2_ml_benchmarks",
+          "moat3_governor"
+        ],
+        "ledger_output_path": "C:\\Users\\acer\\Desktop\\digital twin\\artifacts\\experiments\\adversarial_audit_ledger.json"
+      }
+    }
+  ],
+  "cross_artifact_consistency_checks": [
+    {
+      "check": "lakehouse_vs_moat2_cell_count",
+      "passed": true,
+      "detail": "lakehouse=133, moat2=133"
+    },
+    {
+      "check": "lakehouse_vs_moat2_cycle_count",
+      "passed": true,
+      "detail": "lakehouse=131356, moat2=131356"
+    },
+    {
+      "check": "moat2_split_disjoint_and_sum",
+      "passed": true,
+      "detail": "79+27+27=133, overlaps={'train_test_overlap': 0, 'train_cal_overlap': 0, 'cal_test_overlap': 0}"
+    },
+    {
+      "check": "moat2_a1_cycle_partition_exact",
+      "passed": true,
+      "detail": "74063+28098+29195=131356"
+    },
+    {
+      "check": "lakehouse_vs_task_b_labeled_eol",
+      "passed": true,
+      "detail": "lakehouse=97, task_b=97"
+    },
+    {
+      "check": "lakehouse_vs_task_c_lfp_ood",
+      "passed": true,
+      "detail": "LFP cells=18, cycles=64905"
+    },
+    {
+      "check": "moat1_4_regimes_all_dfn",
+      "passed": true,
+      "detail": "All 4 operating regimes solved natively via full PyBaMM OKane2022 DFN (0 SPMe fallbacks)"
+    },
+    {
+      "check": "moat1_jacobian_precision",
+      "passed": true,
+      "detail": "max_rel_err=2.41e-08"
+    },
+    {
+      "check": "moat1_baseline_25C_0p5C_lli_share_conservation",
+      "passed": true,
+      "detail": "SEI=87.293% + Plating=12.707%"
+    },
+    {
+      "check": "moat1_baseline_25C_0p5C_plating_onset_potential_consistency",
+      "passed": true,
+      "detail": "min_phi=0.01075V -> onset=False"
+    },
+    {
+      "check": "moat1_fast_charge_25C_2p5C_lli_share_conservation",
+      "passed": true,
+      "detail": "SEI=62.103% + Plating=37.897%"
+    },
+    {
+      "check": "moat1_fast_charge_25C_2p5C_plating_onset_potential_consistency",
+      "passed": true,
+      "detail": "min_phi=-0.1759V -> onset=True"
+    },
+    {
+      "check": "moat1_cold_charge_5C_1p5C_lli_share_conservation",
+      "passed": true,
+      "detail": "SEI=24.959% + Plating=75.041%"
+    },
+    {
+      "check": "moat1_cold_charge_5C_1p5C_plating_onset_potential_consistency",
+      "passed": true,
+      "detail": "min_phi=-0.17428V -> onset=True"
+    },
+    {
+      "check": "moat1_hot_aging_45C_1C_lli_share_conservation",
+      "passed": true,
+      "detail": "SEI=95.606% + Plating=4.394%"
+    },
+    {
+      "check": "moat1_hot_aging_45C_1C_plating_onset_potential_consistency",
+      "passed": true,
+      "detail": "min_phi=0.0093V -> onset=False"
+    },
+    {
+      "check": "moat2_task_a1_diagnostic_soh_Physics-Arrhenius-SEI_laya_verdict",
+      "passed": true,
+      "detail": "passed=False"
+    },
+    {
+      "check": "moat2_task_a1_diagnostic_soh_Ridge-Linear_laya_verdict",
+      "passed": true,
+      "detail": "passed=True"
+    },
+    {
+      "check": "moat2_task_a1_diagnostic_soh_Ridge-Linear_rel_mae_math",
+      "passed": true,
+      "detail": "recalc=0.0868 vs reported=0.0868"
+    },
+    {
+      "check": "moat2_task_a1_diagnostic_soh_LightGBM-Direct_laya_verdict",
+      "passed": true,
+      "detail": "passed=False"
+    },
+    {
+      "check": "moat2_task_a1_diagnostic_soh_LightGBM-Direct_rel_mae_math",
+      "passed": true,
+      "detail": "recalc=0.5497 vs reported=0.5497"
+    },
+    {
+      "check": "moat2_task_a1_diagnostic_soh_DCTG-PIH_laya_verdict",
+      "passed": true,
+      "detail": "passed=True"
+    },
+    {
+      "check": "moat2_task_a1_diagnostic_soh_DCTG-PIH_rel_mae_math",
+      "passed": true,
+      "detail": "recalc=0.6105 vs reported=0.6105"
+    },
+    {
+      "check": "moat2_task_a1_diagnostic_soh_DCTG-PIH (Online-ACI)_laya_verdict",
+      "passed": true,
+      "detail": "passed=True"
+    },
+    {
+      "check": "moat2_task_a1_diagnostic_soh_DCTG-PIH (Online-ACI)_rel_mae_math",
+      "passed": true,
+      "detail": "recalc=0.6105 vs reported=0.6105"
+    },
+    {
+      "check": "moat2_task_a1_diagnostic_soh_DCTG-CausalNet (Split)_laya_verdict",
+      "passed": true,
+      "detail": "passed=True"
+    },
+    {
+      "check": "moat2_task_a1_diagnostic_soh_DCTG-CausalNet (Split)_rel_mae_math",
+      "passed": true,
+      "detail": "recalc=0.7128 vs reported=0.7128"
+    },
+    {
+      "check": "moat2_task_a1_diagnostic_soh_DCTG-CausalNet (Online-ACI)_laya_verdict",
+      "passed": true,
+      "detail": "passed=True"
+    },
+    {
+      "check": "moat2_task_a1_diagnostic_soh_DCTG-CausalNet (Online-ACI)_rel_mae_math",
+      "passed": true,
+      "detail": "recalc=0.7128 vs reported=0.7128"
+    },
+    {
+      "check": "moat2_task_a2_horizon50_forecast_Physics-Arrhenius-SEI_laya_verdict",
+      "passed": true,
+      "detail": "passed=True"
+    },
+    {
+      "check": "moat2_task_a2_horizon50_forecast_Ridge-Linear_laya_verdict",
+      "passed": true,
+      "detail": "passed=True"
+    },
+    {
+      "check": "moat2_task_a2_horizon50_forecast_Ridge-Linear_rel_mae_math",
+      "passed": true,
+      "detail": "recalc=0.1197 vs reported=0.1197"
+    },
+    {
+      "check": "moat2_task_a2_horizon50_forecast_LightGBM-Direct_laya_verdict",
+      "passed": true,
+      "detail": "passed=True"
+    },
+    {
+      "check": "moat2_task_a2_horizon50_forecast_LightGBM-Direct_rel_mae_math",
+      "passed": true,
+      "detail": "recalc=0.2969 vs reported=0.2969"
+    },
+    {
+      "check": "moat2_task_a2_horizon50_forecast_DCTG-PIH_laya_verdict",
+      "passed": true,
+      "detail": "passed=True"
+    },
+    {
+      "check": "moat2_task_a2_horizon50_forecast_DCTG-PIH_rel_mae_math",
+      "passed": true,
+      "detail": "recalc=0.4518 vs reported=0.4518"
+    },
+    {
+      "check": "moat2_task_a2_horizon50_forecast_DCTG-PIH (Online-ACI)_laya_verdict",
+      "passed": true,
+      "detail": "passed=True"
+    },
+    {
+      "check": "moat2_task_a2_horizon50_forecast_DCTG-PIH (Online-ACI)_rel_mae_math",
+      "passed": true,
+      "detail": "recalc=0.4518 vs reported=0.4518"
+    },
+    {
+      "check": "moat2_task_a2_horizon50_forecast_DCTG-CausalNet (Split)_laya_verdict",
+      "passed": true,
+      "detail": "passed=True"
+    },
+    {
+      "check": "moat2_task_a2_horizon50_forecast_DCTG-CausalNet (Split)_rel_mae_math",
+      "passed": true,
+      "detail": "recalc=0.3664 vs reported=0.3664"
+    },
+    {
+      "check": "moat2_task_a2_horizon50_forecast_DCTG-CausalNet (Online-ACI)_laya_verdict",
+      "passed": true,
+      "detail": "passed=True"
+    },
+    {
+      "check": "moat2_task_a2_horizon50_forecast_DCTG-CausalNet (Online-ACI)_rel_mae_math",
+      "passed": true,
+      "detail": "recalc=0.3664 vs reported=0.3664"
+    },
+    {
+      "check": "moat3_engine_a_crlb_trace_math",
+      "passed": true,
+      "detail": "trace_reduction=98.3633%"
+    },
+    {
+      "check": "moat3_engine_a_zero_net_soc",
+      "passed": true,
+      "detail": "net_soc_change_pct=0.0"
+    },
+    {
+      "check": "moat3_engine_b_plating_reduction_math",
+      "passed": true,
+      "detail": "plating_reduction=56.6145% (5.608 -> 2.433 mAh)"
+    },
+    {
+      "check": "moat3_engine_b_total_lli_reduction_math",
+      "passed": true,
+      "detail": "total_lli_reduction=27.8937%"
+    },
+    {
+      "check": "moat3_engine_b_zero_cheat_gates",
+      "passed": true,
+      "detail": "time_diff=-0.285%, cap_diff=-0.025%"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "acquired_at": "2026-12-10T07:05:46Z",
+  "elapsed_s": 442.32,
+  "total_verified_files": 16,
+  "total_mb": 333.45,
+  "files": [
+    {
+      "path": "data\\raw\\nasa\\B0005.mat",
+      "url": "https://raw.githubusercontent.com/changyeon99/Battery-Data-Set/main/B0005.mat",
+      "bytes": 15956874,
+      "sha256": "0eae4585baf3f200c09fe24c5ab884f1889679fc75206ca1aa19da704104f0b0",
+      "status": "downloaded",
+      "dataset": "NASA_PCoE",
+      "chemistry": "NCA/LCO (18650 2Ah)"
+    },
+    {
+      "path": "data\\raw\\nasa\\B0006.mat",
+      "url": "https://raw.githubusercontent.com/changyeon99/Battery-Data-Set/main/B0006.mat",
+      "bytes": 16028159,
+      "sha256": "fa818ab4db5db8ab21e910b6dd6c3e20d3761bb9672089e1a4de8f96074616c5",
+      "status": "downloaded",
+      "dataset": "NASA_PCoE",
+      "chemistry": "NCA/LCO (18650 2Ah)"
+    },
+    {
+      "path": "data\\raw\\nasa\\B0007.mat",
+      "url": "https://raw.githubusercontent.com/changyeon99/Battery-Data-Set/main/B0007.mat",
+      "bytes": 16049460,
+      "sha256": "d022afa086efaf54ab5b63f05220f5be178c8027e2fa8d68589db0e85a441a3b",
+      "status": "downloaded",
+      "dataset": "NASA_PCoE",
+      "chemistry": "NCA/LCO (18650 2Ah)"
+    },
+    {
+      "path": "data\\raw\\nasa\\B0018.mat",
+      "url": "https://raw.githubusercontent.com/changyeon99/Battery-Data-Set/main/B0018.mat",
+      "bytes": 8502218,
+      "sha256": "d1e6c923a43ea1c9666b3a90bbb521757a067fd60b4d17dbfaa49c50b179da69",
+      "status": "downloaded",
+      "dataset": "NASA_PCoE",
+      "chemistry": "NCA/LCO (18650 2Ah)"
+    },
+    {
+      "path": "data\\raw\\batterylife\\README.md",
+      "url": "https://huggingface.co/datasets/Battery-Life/BatteryLife_Processed/resolve/main/README.md",
+      "bytes": 3898,
+      "sha256": "21b3ebb832e10b64a46df8681b1a4efcd894983d293a60a9079111add0f949c5",
+      "status": "downloaded",
+      "dataset": "BatteryLife_HF"
+    },
+    {
+      "path": "data\\raw\\batterylife_zenodo\\CALCE.zip",
+      "url": "https://zenodo.org/api/records/21149533/files/CALCE.zip/content",
+      "bytes": 88872498,
+      "sha256": "a1654306ffe9b317db101ebd0338e850fa36d2530830c42c0d14d3f3c59389c5",
+      "status": "downloaded",
+      "dataset": "BatteryLife_Zenodo_21149533"
+    },
+    {
+      "path": "data\\raw\\batterylife_zenodo\\HNEI.zip",
+      "url": "https://zenodo.org/api/records/21149533/files/HNEI.zip/content",
+      "bytes": 43057070,
+      "sha256": "622e80d1530ce8979ee629586ea477eb205da82d5ec643dccc2977c5ffcff11f",
+      "status": "downloaded",
+      "dataset": "BatteryLife_Zenodo_21149533"
+    },
+    {
+      "path": "data\\raw\\batterylife_zenodo\\UL_PUR.zip",
+      "url": "https://zenodo.org/api/records/21149533/files/UL_PUR.zip/content",
+      "bytes": 5965577,
+      "sha256": "a954620f9453942fa3a335bbf35c1e28bacc345d773acf547210abbaf9b63046",
+      "status": "downloaded",
+      "dataset": "BatteryLife_Zenodo_21149533"
+    },
+    {
+      "path": "data\\raw\\batterylife_zenodo\\SNL.zip",
+      "url": "https://zenodo.org/api/records/21149533/files/SNL.zip/content",
+      "bytes": 115187861,
+      "sha256": "1ce27dc94d5d3a9a10ed875805a880c9c0701833915f1b78b09a759c72cfd57a",
+      "status": "downloaded",
+      "dataset": "BatteryLife_Zenodo_21149533"
+    },
+    {
+      "path": "data\\raw\\batterylife_zenodo\\CALB.zip",
+      "url": "https://zenodo.org/api/records/21149533/files/CALB.zip/content",
+      "bytes": 12671967,
+      "sha256": "153dc6230d445d23b4928ce4dc993f37b331651de8473497f8df01ed9bafe7a3",
+      "status": "downloaded",
+      "dataset": "BatteryLife_Zenodo_21149533"
+    },
+    {
+      "path": "data\\raw\\batterylife_zenodo\\Life labels.zip",
+      "url": "https://zenodo.org/api/records/21149533/files/Life%20labels.zip/content",
+      "bytes": 12773,
+      "sha256": "908b95c4838f4ba02f921e074b5dea75fd7401f3f8a94d95f2697d674613e50e",
+      "status": "downloaded",
+      "dataset": "BatteryLife_Zenodo_21149533"
+    },
+    {
+      "path": "data\\raw\\batterylife_zenodo\\READMEs.zip",
+      "url": "https://zenodo.org/api/records/21149533/files/READMEs.zip/content",
+      "bytes": 17442,
+      "sha256": "c43ec6a022d4f97229d9de03d13de713ec2483dca362fd7a9049caf0056ff6be",
+      "status": "downloaded",
+      "dataset": "BatteryLife_Zenodo_21149533"
+    },
+    {
+      "path": "data\\raw\\nasa\\B0025.mat",
+      "url": "https://raw.githubusercontent.com/MullaAhmed/Predicting-RUL-for-EV-Battery/main/B0025.mat",
+      "bytes": 2753821,
+      "sha256": "38894747a9c79d719e95a2e6c42be18017e29c522b760056b680a65105d1a15f",
+      "status": "downloaded",
+      "dataset": "NASA_PCoE"
+    },
+    {
+      "path": "data\\raw\\nasa\\B0026.mat",
+      "url": "https://raw.githubusercontent.com/MullaAhmed/Predicting-RUL-for-EV-Battery/main/B0026.mat",
+      "bytes": 2764789,
+      "sha256": "ca5eee0b33d8070e3a6c254696444a0c65a12f40587fcfc8db858640b2e6e36c",
+      "status": "downloaded",
+      "dataset": "NASA_PCoE"
+    },
+    {
+      "path": "data\\raw\\nasa\\B0027.mat",
+      "url": "https://raw.githubusercontent.com/MullaAhmed/Predicting-RUL-for-EV-Battery/main/B0027.mat",
+      "bytes": 2783781,
+      "sha256": "de2b4045ef20a6900885e169f3540664bb637f5f94b41fb4333c31d759237209",
+      "status": "downloaded",
+      "dataset": "NASA_PCoE"
+    },
+    {
+      "path": "data\\raw\\nasa\\B0028.mat",
+      "url": "https://raw.githubusercontent.com/MullaAhmed/Predicting-RUL-for-EV-Battery/main/B0028.mat",
+      "bytes": 2820196,
+      "sha256": "050c377e85a2c41165f2e2e0d22bf9575385dd8c835a713c27edb65af6bb25e8",
+      "status": "downloaded",
+      "dataset": "NASA_PCoE"
+    }
+  ]
+}

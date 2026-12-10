@@ -1,0 +1,461 @@
+{
+  "generated_at_utc": "2026-12-10T07:23:22.838622+00:00",
+  "runtime_seconds": 72.06,
+  "summary": {
+    "total_labs": 6,
+    "total_cells": 133,
+    "total_chemistries": 5,
+    "total_raw_cycles": 131738,
+    "total_valid_cycles": 131356,
+    "total_dropped_cycles": 382,
+    "total_nasa_eis_measurements": 971,
+    "total_labeled_eol_cells": 97,
+    "total_right_censored_cells": 36
+  },
+  "methodology_notes": {
+    "soh_definition": "SOH(n) = discharge_capacity_ah(n) / initial_capacity_ah, where initial_capacity_ah is the median of the first 3 valid cycles exceeding 25% of nominal_capacity * DOD.",
+    "eol80_definition": "First cycle with SOH <= 0.80 confirmed by next cycle <= 0.815 or 3-cycle median <= 0.805 (rejecting single-cycle test interruptions such as NASA B0026 cycle 6). For CALB, whose BatteryLife .pkl trajectories are truncated at cycle 100, canonical cycle_life_eol80 uses the official BatteryLife CALB_labels.json ground-truth industrial EOL (90% SOH benchmark), explicitly tagged via eol_source='calb_official_batterylife_label_90pct'.",
+    "internal_resistance_definition": "NASA PCoE uses real Electrochemical Impedance Spectroscopy (Re + Rct) linearly interpolated by chronological cycle position onto each discharge cycle. BatteryLife labs estimate DCIR = |dV/dI| from sharp discharge-onset / relaxation / charge-onset current transitions within dt <= 300s, strictly checked against PHYSICAL_BOUNDS.",
+    "dqdv_voltage_bands": {
+      "LFP": {
+        "high_v": [
+          3.2,
+          3.6
+        ],
+        "mid_v": [
+          2.8,
+          3.2
+        ]
+      },
+      "LCO": {
+        "high_v": [
+          3.8,
+          4.35
+        ],
+        "mid_v": [
+          3.4,
+          3.8
+        ]
+      },
+      "NMC": {
+        "high_v": [
+          3.8,
+          4.35
+        ],
+        "mid_v": [
+          3.4,
+          3.8
+        ]
+      },
+      "NCA": {
+        "high_v": [
+          3.8,
+          4.35
+        ],
+        "mid_v": [
+          3.4,
+          3.8
+        ]
+      },
+      "NMC_LCO": {
+        "high_v": [
+          3.8,
+          4.35
+        ],
+        "mid_v": [
+          3.4,
+          3.8
+        ]
+      }
+    }
+  },
+  "by_source_dataset": {
+    "CALB": {
+      "n_cells": 27,
+      "n_raw_cycles": 2791,
+      "n_valid_cycles": 2791,
+      "n_dropped_cycles": 0,
+      "dropped_reasons": {},
+      "chemistries": {
+        "NMC": 27
+      },
+      "ambient_temps_c": [
+        0.0,
+        25.0,
+        35.0,
+        45.0
+      ],
+      "n_labeled_eol": 27,
+      "n_censored": 0,
+      "eol_median": 1171.0,
+      "eol_min": 104,
+      "eol_max": 1411,
+      "ir_coverage_pct": 99.96
+    },
+    "CALCE": {
+      "n_cells": 13,
+      "n_raw_cycles": 14298,
+      "n_valid_cycles": 14295,
+      "n_dropped_cycles": 3,
+      "dropped_reasons": {
+        "soh_out_of_bounds": 3
+      },
+      "chemistries": {
+        "LCO": 13
+      },
+      "ambient_temps_c": [
+        25.0
+      ],
+      "n_labeled_eol": 13,
+      "n_censored": 0,
+      "eol_median": 535.0,
+      "eol_min": 411,
+      "eol_max": 941,
+      "ir_coverage_pct": 100.0
+    },
+    "HNEI": {
+      "n_cells": 14,
+      "n_raw_cycles": 15164,
+      "n_valid_cycles": 15155,
+      "n_dropped_cycles": 9,
+      "dropped_reasons": {
+        "no_active_discharge": 9
+      },
+      "chemistries": {
+        "NMC_LCO": 14
+      },
+      "ambient_temps_c": [
+        25.0
+      ],
+      "n_labeled_eol": 14,
+      "n_censored": 0,
+      "eol_median": 343.0,
+      "eol_min": 322,
+      "eol_max": 359,
+      "ir_coverage_pct": 100.0
+    },
+    "NASA_PCoE": {
+      "n_cells": 8,
+      "n_raw_cycles": 748,
+      "n_valid_cycles": 748,
+      "n_dropped_cycles": 0,
+      "dropped_reasons": {},
+      "chemistries": {
+        "LCO": 8
+      },
+      "ambient_temps_c": [
+        24.0
+      ],
+      "n_labeled_eol": 4,
+      "n_censored": 4,
+      "eol_median": 89.5,
+      "eol_min": 61,
+      "eol_max": 125,
+      "ir_coverage_pct": 100.0
+    },
+    "SNL": {
+      "n_cells": 61,
+      "n_raw_cycles": 96492,
+      "n_valid_cycles": 96122,
+      "n_dropped_cycles": 370,
+      "dropped_reasons": {
+        "no_active_discharge": 128,
+        "soh_out_of_bounds": 239,
+        "v_max_out_of_bounds": 3
+      },
+      "chemistries": {
+        "NCA": 22,
+        "NMC": 21,
+        "LFP": 18
+      },
+      "ambient_temps_c": [
+        15.0,
+        25.0,
+        35.0
+      ],
+      "n_labeled_eol": 35,
+      "n_censored": 26,
+      "eol_median": 409.0,
+      "eol_min": 145,
+      "eol_max": 4025,
+      "ir_coverage_pct": 99.99
+    },
+    "UL_PUR": {
+      "n_cells": 10,
+      "n_raw_cycles": 2245,
+      "n_valid_cycles": 2245,
+      "n_dropped_cycles": 0,
+      "dropped_reasons": {},
+      "chemistries": {
+        "NCA": 10
+      },
+      "ambient_temps_c": [
+        23.0
+      ],
+      "n_labeled_eol": 4,
+      "n_censored": 6,
+      "eol_median": 213.5,
+      "eol_min": 155,
+      "eol_max": 295,
+      "ir_coverage_pct": 100.0
+    }
+  },
+  "by_chemistry": {
+    "LCO": {
+      "n_cells": 21,
+      "n_valid_cycles": 15043,
+      "sources": {
+        "CALCE": 13,
+        "NASA_PCoE": 8
+      },
+      "n_labeled_eol": 17,
+      "n_censored": 4,
+      "eol_median": 526.0,
+      "eol_min": 61,
+      "eol_max": 941
+    },
+    "LFP": {
+      "n_cells": 18,
+      "n_valid_cycles": 64905,
+      "sources": {
+        "SNL": 18
+      },
+      "n_labeled_eol": 5,
+      "n_censored": 13,
+      "eol_median": 3488.0,
+      "eol_min": 2903,
+      "eol_max": 4025
+    },
+    "NCA": {
+      "n_cells": 32,
+      "n_valid_cycles": 19182,
+      "sources": {
+        "SNL": 22,
+        "UL_PUR": 10
+      },
+      "n_labeled_eol": 26,
+      "n_censored": 6,
+      "eol_median": 368.0,
+      "eol_min": 155,
+      "eol_max": 818
+    },
+    "NMC": {
+      "n_cells": 48,
+      "n_valid_cycles": 17071,
+      "sources": {
+        "CALB": 27,
+        "SNL": 21
+      },
+      "n_labeled_eol": 35,
+      "n_censored": 13,
+      "eol_median": 982.0,
+      "eol_min": 104,
+      "eol_max": 1411
+    },
+    "NMC_LCO": {
+      "n_cells": 14,
+      "n_valid_cycles": 15155,
+      "sources": {
+        "HNEI": 14
+      },
+      "n_labeled_eol": 14,
+      "n_censored": 0,
+      "eol_median": 343.0,
+      "eol_min": 322,
+      "eol_max": 359
+    }
+  },
+  "by_ambient_temperature": {
+    "0.0C": {
+      "n_cells": 8,
+      "n_valid_cycles": 908,
+      "chemistries": {
+        "NMC": 8
+      }
+    },
+    "15.0C": {
+      "n_cells": 9,
+      "n_valid_cycles": 8660,
+      "chemistries": {
+        "NCA": 4,
+        "NMC": 4,
+        "LFP": 1
+      }
+    },
+    "23.0C": {
+      "n_cells": 10,
+      "n_valid_cycles": 2245,
+      "chemistries": {
+        "NCA": 10
+      }
+    },
+    "24.0C": {
+      "n_cells": 8,
+      "n_valid_cycles": 748,
+      "chemistries": {
+        "LCO": 8
+      }
+    },
+    "25.0C": {
+      "n_cells": 63,
+      "n_valid_cycles": 87732,
+      "chemistries": {
+        "NMC_LCO": 14,
+        "NMC": 13,
+        "LCO": 13,
+        "NCA": 12,
+        "LFP": 11
+      }
+    },
+    "35.0C": {
+      "n_cells": 32,
+      "n_valid_cycles": 30764,
+      "chemistries": {
+        "NMC": 20,
+        "LFP": 6,
+        "NCA": 6
+      }
+    },
+    "45.0C": {
+      "n_cells": 3,
+      "n_valid_cycles": 299,
+      "chemistries": {
+        "NMC": 3
+      }
+    }
+  },
+  "early_life_features_audit": {
+    "n_cells_total": 133,
+    "n_cells_with_dq_25_5": 133,
+    "n_cells_with_dq_50_5": 129,
+    "n_cells_with_dq_100_10": 129,
+    "n_cells_labeled_with_dq_50_5": 97,
+    "n_cells_labeled_with_dq_100_10": 97,
+    "max_cycle_used_50": 55,
+    "max_cycle_used_100": 105,
+    "zero_leakage_verified": true
+  },
+  "quality_checks": {
+    "schema_required_columns_present": true,
+    "core_zero_nan_columns_verified": true,
+    "core_nan_counts": {
+      "cell_id": 0,
+      "source_dataset": 0,
+      "chemistry": 0,
+      "form_factor": 0,
+      "nominal_capacity_ah": 0,
+      "ambient_temp_c": 0,
+      "cycle_index": 0,
+      "discharge_capacity_ah": 0,
+      "soh": 0,
+      "v_min_v": 0,
+      "v_max_v": 0,
+      "v_mean_discharge_v": 0,
+      "temp_mean_c": 0,
+      "temp_max_c": 0,
+      "dqdv_peak_v": 0,
+      "dqdv_peak_height": 0,
+      "dqdv_area_high_v": 0,
+      "dqdv_area_mid_v": 0,
+      "discharge_energy_wh": 0,
+      "is_censored": 0
+    },
+    "optional_columns_coverage": {
+      "charge_capacity_ah": {
+        "n_nan": 9,
+        "coverage_pct": 99.99
+      },
+      "coulombic_efficiency": {
+        "n_nan": 163,
+        "coverage_pct": 99.88
+      },
+      "internal_resistance_ohm": {
+        "n_nan": 6,
+        "coverage_pct": 100.0
+      },
+      "cycle_life_eol80": {
+        "n_nan": 55812,
+        "coverage_pct": 57.51
+      },
+      "rul_cycles": {
+        "n_nan": 55812,
+        "coverage_pct": 57.51
+      }
+    },
+    "physical_bounds_100pct_compliant": true,
+    "physical_bounds_audit": {
+      "nominal_capacity_ah": {
+        "bound_min": 0.01,
+        "bound_max": 500.0,
+        "observed_min": 1.1,
+        "observed_max": 58.0,
+        "n_non_null": 131356,
+        "n_violations": 0,
+        "passed": true
+      },
+      "ambient_temp_c": {
+        "bound_min": -40.0,
+        "bound_max": 85.0,
+        "observed_min": 0.0,
+        "observed_max": 45.0,
+        "n_non_null": 131356,
+        "n_violations": 0,
+        "passed": true
+      },
+      "discharge_capacity_ah": {
+        "bound_min": 0.0,
+        "bound_max": 600.0,
+        "observed_min": 0.115776,
+        "observed_max": 61.03675,
+        "n_non_null": 131356,
+        "n_violations": 0,
+        "passed": true
+      },
+      "soh": {
+        "bound_min": 0.1,
+        "bound_max": 1.25,
+        "observed_min": 0.100697,
+        "observed_max": 1.042953,
+        "n_non_null": 131356,
+        "n_violations": 0,
+        "passed": true
+      },
+      "v_min_v": {
+        "bound_min": 0.5,
+        "bound_max": 5.0,
+        "observed_min": 1.670442,
+        "observed_max": 3.3079,
+        "n_non_null": 131356,
+        "n_violations": 0,
+        "passed": true
+      },
+      "v_max_v": {
+        "bound_min": 1.0,
+        "bound_max": 5.5,
+        "observed_min": 3.6,
+        "observed_max": 4.4,
+        "n_non_null": 131356,
+        "n_violations": 0,
+        "passed": true
+      },
+      "internal_resistance_ohm": {
+        "bound_min": 0.0001,
+        "bound_max": 5.0,
+        "observed_min": 0.000238,
+        "observed_max": 0.481818,
+        "n_non_null": 131350,
+        "n_violations": 0,
+        "passed": true
+      }
+    },
+    "monotonic_1based_cycle_index_verified": true,
+    "non_negative_rul_verified": true
+  },
+  "output_files": {
+    "cycles_parquet": "C:\\Users\\acer\\Desktop\\digital twin\\data\\consolidated\\cycles.parquet",
+    "cells_summary_parquet": "C:\\Users\\acer\\Desktop\\digital twin\\data\\consolidated\\cells_summary.parquet",
+    "early_life_features_parquet": "C:\\Users\\acer\\Desktop\\digital twin\\data\\consolidated\\early_life_features.parquet",
+    "nasa_eis_parquet": "C:\\Users\\acer\\Desktop\\digital twin\\data\\consolidated\\nasa_eis.parquet",
+    "overview_figure_png": "C:\\Users\\acer\\Desktop\\digital twin\\artifacts\\figures\\lakehouse_multichem_overview.png"
+  }
+}

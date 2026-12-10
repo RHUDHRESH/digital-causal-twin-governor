@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dctg"
+version = "1.0.0"
+description = "Digital Causal Twin Governor (DCTG) — Curve-3 Active Electrochemical Battery Intelligence with Mechanistic Physics, Laya-v2 Conformal Gating, Fisher-OED Micro-Probing & Counterfactual Life-Extension Control."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0.0",
+    "scipy>=1.14.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.5.0",
+    "lightgbm>=4.5.0",
+    "matplotlib>=3.9.0",
+    "pyarrow>=17.0.0",
+    "requests>=2.31.0",
+    "pybamm>=25.1.0",
+]
+
+[project.scripts]
+dctg = "dctg.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
