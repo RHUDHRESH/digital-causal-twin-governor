@@ -1564,22 +1564,47 @@ class EngineRuntime:
             },
         }
 
+    def verify_artifact_integrity(self) -> Dict[str, Any]:
+        """Verify the ledger's SHA256 fingerprints against repository artifacts."""
+        ledger = self.artifacts.get("adversarial_ledger", {})
+        fingerprints = ledger.get("artifact_sha256_fingerprints", {}) if isinstance(ledger, dict) else {}
+        artifact_paths = {
+            "consolidation_report": "data/consolidated/consolidation_report.json",
+            "moat1_electrochem": "artifacts/experiments/moat1_electrochem.json",
+            "moat2_ml_benchmarks": "artifacts/experiments/moat2_ml_benchmarks.json",
+            "moat3_governor": "artifacts/experiments/moat3_governor.json",
+        }
+        root = self.settings.project_root.resolve()
+        artifact_roots = (root / "artifacts", root / "data" / "consolidated")
+        missing_files: List[str] = []
+        mismatched_files: List[str] = []
+        verified_files = 0
+        if isinstance(fingerprints, dict):
+            for artifact, expected_sha in fingerprints.items():
+                rel_path = artifact_paths.get(artifact, artifact)
+                full = (root / rel_path).resolve()
+                if not any(full.is_relative_to(directory) for directory in artifact_roots):
+                    missing_files.append(rel_path)
+                    continue
+                try:
+                    actual = hashlib.sha256(full.read_bytes()).hexdigest()
+                except OSError:
+                    missing_files.append(rel_path)
+                    continue
+                if actual == expected_sha:
+                    verified_files += 1
+                else:
+                    mismatched_files.append(rel_path)
+        return {
+            "artifact_sha256_integrity": bool(verified_files and not missing_files and not mismatched_files),
+            "verified_artifact_files": verified_files,
+            "missing_files": missing_files,
+            "mismatched_files": mismatched_files,
+        }
+
     def run_quick_verification(self) -> Dict[str, Any]:
         """Fast deterministic verification of SHA256 artifact fingerprints, lakehouse invariants & live OOD gate."""
-        checks: Dict[str, Any] = {}
-        ledger = self.artifacts.get("adversarial_ledger", {})
-        fingerprints = ledger.get("artifact_sha256_fingerprints", {})
-        hash_ok = True
-        verified_files = 0
-        for rel_path, expected_sha in fingerprints.items():
-            full = self.settings.project_root / rel_path
-            if full.exists():
-                actual = hashlib.sha256(full.read_bytes()).hexdigest()
-                if actual != expected_sha:
-                    hash_ok = False
-                verified_files += 1
-        checks["artifact_sha256_integrity"] = hash_ok
-        checks["verified_artifact_files"] = verified_files
+        checks = self.verify_artifact_integrity()
 
         # Live in-domain NMC vs OOD LFP sanity check
         d_nmc, thresh, abs_nmc = self.score_ood_5d(
@@ -1595,6 +1620,6 @@ class EngineRuntime:
         checks["ood_threshold"] = round(thresh, 4)
         checks["cells_count_exact_133"] = len(self.cells_df) == 133
         checks["all_passed"] = bool(
-            hash_ok and (not abs_nmc) and abs_lfp and len(self.cells_df) == 133
+            checks["artifact_sha256_integrity"] and (not abs_nmc) and abs_lfp and len(self.cells_df) == 133
         )
         return checks

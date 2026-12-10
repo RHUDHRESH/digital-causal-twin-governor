@@ -52,9 +52,10 @@ def _execute_verify_job(
 
         db.update_job(
             job_id,
-            status="completed",
+            status="completed" if summary["all_passed"] else "failed",
             progress_pct=100.0,
             summary=summary,
+            error_message=None if summary["all_passed"] else "Verification checks failed.",
             completed_at=utc_now_iso(),
         )
     except Exception as exc:
@@ -96,6 +97,9 @@ def launch_verify_job(
     runtime: EngineRuntime = Depends(get_runtime),
     settings: Settings = Depends(get_app_settings),
 ) -> JobResponse:
+    integrity = runtime.verify_artifact_integrity()
+    if not integrity["artifact_sha256_integrity"]:
+        raise HTTPException(status_code=409, detail=integrity)
     job_id = f"job_{uuid.uuid4().hex[:12]}"
     job = db.create_job(job_id=job_id, job_type=f"verify_{req.mode}", params=req.model_dump())
     background_tasks.add_task(_execute_verify_job, job_id, req.mode, db, runtime, settings)
